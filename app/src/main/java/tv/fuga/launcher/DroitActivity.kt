@@ -3,6 +3,7 @@ package tv.fuga.launcher
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -145,8 +146,14 @@ class DroitActivity : StageActivity() {
 
     private fun listView(rows: List<Row>, height: Float) = ListView(this).apply {
         adapter = Rows(rows, height)
-        selector = GradientDrawable().apply {
+        val highlight = GradientDrawable().apply {
             setColor(0xFF2C2E35.toInt()); cornerRadius = 8 * k; setStroke(px(3f).coerceAtLeast(1), Color.WHITE)
+        }
+        // visible seulement quand la liste a la main, pas quand on est sur le clavier
+        selector = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_focused), highlight)
+            addState(intArrayOf(android.R.attr.state_pressed), highlight)
+            addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
         }
         setDrawSelectorOnTop(false)
         setBackgroundColor(0xFF0D0E10.toInt())
