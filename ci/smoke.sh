@@ -25,7 +25,7 @@ shot 1-accueil
 key DPAD_CENTER; sleep 2; shot jeux-1-liste
 key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot jeux-2-braqueurs
 key BACK; key DPAD_LEFT; key DPAD_LEFT; key DPAD_UP; key DPAD_RIGHT; key DPAD_CENTER; shot jeux-3-casino
-key DPAD_LEFT; key DPAD_CENTER; key DPAD_DOWN; key DPAD_CENTER; sleep 1; shot jeux-4-roulette
+key DPAD_LEFT; key DPAD_CENTER; key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot jeux-4-roulette
 key DPAD_CENTER; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_CENTER; shot jeux-5-mises
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_RIGHT; key DPAD_RIGHT; shot jeux-6-avant-lancer
 key DPAD_CENTER; sleep 6; shot jeux-7-resultat
