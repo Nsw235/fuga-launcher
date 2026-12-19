@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.StateListDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiInfo
@@ -37,11 +36,9 @@ class SetupActivity : StageActivity() {
         const val LOADING_MS = 2500L
         const val NO_INPUT_MS = 15_000L
         const val DONE_MS = 3500L
-        const val SOFT = 0xFFDCDDDF.toInt()
     }
 
     private val main = Handler(Looper.getMainLooper())
-    private lateinit var stage: FrameLayout
     private lateinit var monitor: StatusMonitor
     private var status = StatusMonitor.Status()
     private var step = LOADING
@@ -165,25 +162,6 @@ class SetupActivity : StageActivity() {
         val h = size * spacing * lines + 16f
         stage.place(v, 360f, centerY - h / 2, 1200f, h)
         return v
-    }
-
-    private fun buttonBackground() = StateListDrawable().apply {
-        addState(intArrayOf(android.R.attr.state_focused), GradientDrawable(
-            GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF2B2D36.toInt(), 0xFF3A3C45.toInt())
-        ).apply { cornerRadius = 12 * k; setStroke(px(3f).coerceAtLeast(1), Color.WHITE) })
-        addState(intArrayOf(), GradientDrawable().apply {
-            setColor(0xFF0F1214.toInt()); cornerRadius = 12 * k; setStroke(px(2f).coerceAtLeast(1), 0xFF15181B.toInt())
-        })
-    }
-
-    private fun button(str: String, centerY: Float, w: Float, h: Float, onClick: () -> Unit): TextView {
-        val b = focusable(TextView(this).styled(42f, regular, Gravity.CENTER_HORIZONTAL), buttonBackground())
-        b.text = str
-        b.maxLines = 1
-        b.setTextColor(SOFT)
-        b.setOnClickListener { onClick() }
-        stage.place(b, 960f - w / 2, centerY - h / 2, w, h)
-        return b
     }
 
     private fun chain(vararg b: View, focus: Int = 0) {

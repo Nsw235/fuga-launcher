@@ -16,7 +16,6 @@ import kotlin.math.min
 
 /** Accueil FUGA. Toutes les cotes sont celles de la maquette 1920 x 1080, mises à l'échelle de l'écran. */
 class HomeActivity : StageActivity() {
-    private lateinit var stage: FrameLayout
     private lateinit var monitor: StatusMonitor
     private lateinit var wifi: ImageView
     private lateinit var shield: ImageView
@@ -25,7 +24,6 @@ class HomeActivity : StageActivity() {
     private lateinit var battery: BatteryView
     private lateinit var charge: ImageView
     private val tiles = mutableListOf<View>()
-    private var overlay: View? = null
     private var lastFocus = 5
     private val builtLanguage by lazy { prefs.language }
     private var status = StatusMonitor.Status()
@@ -57,6 +55,8 @@ class HomeActivity : StageActivity() {
     /** Retour ferme le panneau ouvert ; sur l'accueil, il ne fait rien. */
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() { closeOverlay() }
+
+    override fun restoreFocus() { tiles.getOrNull(lastFocus)?.requestFocus() }
 
     // --- Construction de l'écran ---
 
@@ -138,6 +138,7 @@ class HomeActivity : StageActivity() {
             is Action.Open -> open(a.app)
             is Action.Choose -> choose(a.apps)
             Action.Soon -> message(getString(R.string.soon_title), getString(R.string.soon_text, getString(t.label)))
+            is Action.Screen -> start(Intent(this, a.activity), getString(t.label))
             Action.AndroidSettings -> start(Intent(Settings.ACTION_SETTINGS), getString(t.label))
         }
     }
@@ -161,38 +162,6 @@ class HomeActivity : StageActivity() {
     }
 
     // --- Panneaux ---
-
-    private fun panel(height: Float): FrameLayout {
-        closeOverlay()
-        stage.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
-        val shade = FrameLayout(this).apply {
-            setBackgroundColor(Color.argb(200, 0, 0, 0))
-            isClickable = true
-            setOnClickListener { closeOverlay() }
-        }
-        val box = FrameLayout(this).apply {
-            isClickable = true
-            background = GradientDrawable().apply {
-                setColor(0xFF0B0C0E.toInt())
-                cornerRadius = 16 * k
-                setStroke(px(2f), 0xFF38393C.toInt())
-            }
-        }
-        box.place(image(R.drawable.logo_word), 50f, 55f, 149f, 42f)
-        box.place(image(R.drawable.logo_crown), 212f, 43f, 66f, 54.6f)
-        shade.addView(box, FrameLayout.LayoutParams(px(900f), px(height), Gravity.CENTER))
-        root.addView(shade, FrameLayout.LayoutParams(-1, -1))
-        overlay = shade
-        return box
-    }
-
-    private fun closeOverlay() {
-        val o = overlay ?: return
-        overlay = null
-        root.removeView(o)
-        stage.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
-        tiles.getOrNull(lastFocus)?.requestFocus()
-    }
 
     private fun choose(apps: List<ExternalApp>) {
         val box = panel(150f + apps.size * 190f + 30f)
@@ -228,24 +197,6 @@ class HomeActivity : StageActivity() {
             v.nextFocusDownId = rows[(i + 1).coerceAtMost(rows.lastIndex)].id
         }
         rows.first().requestFocus()
-    }
-
-    private fun message(title: String, text: String) {
-        val box = panel(450f)
-        box.place(TextView(this).styled(46f, medium).apply { this.text = title }, 50f, 130f, 800f, 70f)
-        box.place(TextView(this).styled(34f, regular).apply {
-            this.text = text
-            setTextColor(0xFFB3B3B3.toInt())
-        }, 50f, 205f, 800f, 90f)
-        val ok = focusable(TextView(this).styled(38f, medium, Gravity.CENTER_HORIZONTAL)).apply {
-            setText(R.string.ok)
-            setOnClickListener { closeOverlay() }
-        }
-        box.place(ok, 50f, 320f, 260f, 84f)
-        listOf<(Int) -> Unit>(
-            ok::setNextFocusLeftId, ok::setNextFocusRightId, ok::setNextFocusUpId, ok::setNextFocusDownId
-        ).forEach { it(ok.id) }
-        ok.requestFocus()
     }
 
     private companion object {

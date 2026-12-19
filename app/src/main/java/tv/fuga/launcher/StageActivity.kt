@@ -6,6 +6,8 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
@@ -91,5 +93,103 @@ abstract class StageActivity : Activity() {
             if (e.actionMasked == MotionEvent.ACTION_HOVER_ENTER) view.requestFocus()
             false
         }
+    }
+
+    protected fun buttonBackground() = StateListDrawable().apply {
+        addState(intArrayOf(android.R.attr.state_focused), GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF2B2D36.toInt(), 0xFF3A3C45.toInt())
+        ).apply { cornerRadius = 12 * k; setStroke(px(3f).coerceAtLeast(1), Color.WHITE) })
+        addState(intArrayOf(), GradientDrawable().apply {
+            setColor(0xFF0F1214.toInt()); cornerRadius = 12 * k; setStroke(px(2f).coerceAtLeast(1), 0xFF15181B.toInt())
+        })
+    }
+
+    protected fun button(str: String, centerY: Float, w: Float, h: Float, onClick: () -> Unit): TextView =
+        buttonAt(str, 960f - w / 2, centerY - h / 2, w, h, 42f, onClick)
+
+    protected fun buttonAt(
+        str: String, x: Float, y: Float, w: Float, h: Float, size: Float = 36f, onClick: () -> Unit
+    ): TextView {
+        val b = focusable(TextView(this).styled(size, regular, Gravity.CENTER_HORIZONTAL), buttonBackground())
+        b.text = str
+        b.maxLines = 1
+        b.setTextColor(SOFT)
+        b.setOnClickListener { onClick() }
+        stage.place(b, x, y, w, h)
+        return b
+    }
+
+    /** Fond noir uni avec le logo en haut à gauche, pour les écrans intérieurs. */
+    protected fun plainStage(logoTop: Float) {
+        overlay = null
+        root.removeAllViews()
+        root.setBackgroundColor(0xFF060708.toInt())
+        stage = FrameLayout(this).apply { clipChildren = false }
+        root.addView(stage, FrameLayout.LayoutParams(px(1920f), px(1080f), Gravity.CENTER))
+        stage.place(image(R.drawable.logo_word), 84f, logoTop, 176f, 50f)
+        stage.place(image(R.drawable.logo_crown), 268f, logoTop - 16f, 82f, 68f)
+    }
+
+    protected companion object {
+        const val SOFT = 0xFFDCDDDF.toInt()
+        const val MUTED = 0xFFB3B5B8.toInt()
+    }
+
+    // --- Panneaux ---
+
+    protected lateinit var stage: FrameLayout
+    protected var overlay: View? = null
+
+    /** Rend la sélection à l'écran quand un panneau se ferme. */
+    protected open fun restoreFocus() = Unit
+
+    protected fun panel(height: Float): FrameLayout {
+        closeOverlay()
+        stage.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        val shade = FrameLayout(this).apply {
+            setBackgroundColor(Color.argb(200, 0, 0, 0))
+            isClickable = true
+            setOnClickListener { closeOverlay() }
+        }
+        val box = FrameLayout(this).apply {
+            isClickable = true
+            background = GradientDrawable().apply {
+                setColor(0xFF0B0C0E.toInt())
+                cornerRadius = 16 * k
+                setStroke(px(2f), 0xFF38393C.toInt())
+            }
+        }
+        box.place(image(R.drawable.logo_word), 50f, 55f, 149f, 42f)
+        box.place(image(R.drawable.logo_crown), 212f, 43f, 66f, 54.6f)
+        shade.addView(box, FrameLayout.LayoutParams(px(900f), px(height), Gravity.CENTER))
+        root.addView(shade, FrameLayout.LayoutParams(-1, -1))
+        overlay = shade
+        return box
+    }
+
+    protected fun closeOverlay() {
+        val o = overlay ?: return
+        overlay = null
+        root.removeView(o)
+        stage.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+        restoreFocus()
+    }
+
+    protected fun message(title: String, text: String) {
+        val box = panel(450f)
+        box.place(TextView(this).styled(46f, medium).apply { this.text = title }, 50f, 130f, 800f, 70f)
+        box.place(TextView(this).styled(34f, regular).apply {
+            this.text = text
+            setTextColor(0xFFB3B3B3.toInt())
+        }, 50f, 205f, 800f, 90f)
+        val ok = focusable(TextView(this).styled(38f, medium, Gravity.CENTER_HORIZONTAL)).apply {
+            setText(R.string.ok)
+            setOnClickListener { closeOverlay() }
+        }
+        box.place(ok, 50f, 320f, 260f, 84f)
+        listOf<(Int) -> Unit>(
+            ok::setNextFocusLeftId, ok::setNextFocusRightId, ok::setNextFocusUpId, ok::setNextFocusDownId
+        ).forEach { it(ok.id) }
+        ok.requestFocus()
     }
 }

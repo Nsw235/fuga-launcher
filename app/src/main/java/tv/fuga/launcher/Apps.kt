@@ -36,6 +36,7 @@ object Apps {
 sealed interface Action {
     class Open(val app: ExternalApp) : Action
     class Choose(val apps: List<ExternalApp>) : Action
+    class Screen(val activity: Class<out android.app.Activity>) : Action
     data object Soon : Action
     data object AndroidSettings : Action
 }
@@ -49,7 +50,7 @@ val TILES = listOf(
     Tile(R.string.tile_vpn, R.drawable.ic_vpn, Action.Open(Apps.protonVpn)),
     Tile(R.string.tile_stream, R.drawable.ic_stream, Action.Choose(listOf(Apps.stremio, Apps.smartTube))),
     Tile(R.string.tile_cast, R.drawable.ic_cast, Action.Open(Apps.airScreen)),
-    Tile(R.string.tile_games, R.drawable.ic_games, Action.Soon),
+    Tile(R.string.tile_games, R.drawable.ic_games, Action.Screen(GamesActivity::class.java)),
     Tile(R.string.tile_messaging, R.drawable.ic_messaging, Action.Choose(listOf(Apps.telegram, Apps.signal))),
     Tile(R.string.tile_droit, R.drawable.ic_droit, Action.Soon),
     Tile(R.string.tile_files, R.drawable.ic_files, Action.Soon),

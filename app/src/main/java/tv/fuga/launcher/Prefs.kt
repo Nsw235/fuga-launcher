@@ -18,4 +18,11 @@ class Prefs(context: Context) {
     var setupStep: Int
         get() = p.getInt("setup_step", 0)
         set(v) = p.edit().putInt("setup_step", v).apply()
+
+    /** Jetons fictifs, communs à la roulette et au blackjack. Aucune valeur, aucun achat. */
+    var chips: Int
+        get() = p.getInt("chips", START_CHIPS)
+        set(v) = p.edit().putInt("chips", v).apply()
+
+    companion object { const val START_CHIPS = 1000 }
 }

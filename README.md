@@ -23,7 +23,7 @@ la version finale utilisera une signature privée, rangée dans les secrets GitH
 1. [x] Accueil
 2. [ ] Test sur la clé
 3. [x] Premier démarrage
-4. [ ] Games
+4. [x] Games (jetons fictifs uniquement)
 5. [ ] Droit
 6. [ ] Catalogue
 7. [ ] Files

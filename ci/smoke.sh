@@ -21,8 +21,22 @@ key DPAD_CENTER; shot setup-5b-vpn-absent
 key DPAD_DOWN; key DPAD_CENTER; shot setup-6-pret
 sleep 5
 shot 1-accueil
-key DPAD_CENTER; shot 2-bientot
-key BACK; key DPAD_UP; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot 3-stream
+# Jeux
+key DPAD_CENTER; sleep 2; shot jeux-1-liste
+key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot jeux-2-braqueurs
+key BACK; key DPAD_LEFT; key DPAD_LEFT; key DPAD_UP; key DPAD_RIGHT; key DPAD_CENTER; shot jeux-3-casino
+key DPAD_LEFT; key DPAD_CENTER; key DPAD_DOWN; key DPAD_CENTER; sleep 1; shot jeux-4-roulette
+key DPAD_CENTER; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_CENTER; shot jeux-5-mises
+key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_RIGHT; key DPAD_RIGHT; shot jeux-6-avant-lancer
+key DPAD_CENTER; sleep 6; shot jeux-7-resultat
+key BACK; key DPAD_RIGHT; key DPAD_CENTER; sleep 1; shot jeux-8-blackjack
+key DPAD_CENTER; shot jeux-9-main
+key DPAD_RIGHT; key DPAD_CENTER; shot jeux-10-fin
+for i in 1 2 3 4 5 6 7 8; do key DPAD_CENTER; done; shot jeux-11-suite
+adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
+# Panneaux de l'accueil
+key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot 2-bientot
+key BACK; key DPAD_UP; key DPAD_CENTER; shot 3-stream
 key DPAD_DOWN; key DPAD_CENTER; shot 4-non-installee
 key BACK; key DPAD_DOWN; key DPAD_DOWN; shot 5-settings
 # Sans aucune action : l'aide télécommande doit apparaître seule, puis retour à la langue ; on choisit l'anglais.
