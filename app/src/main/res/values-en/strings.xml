@@ -83,4 +83,35 @@
     <string name="card_jack">J</string>
     <string name="card_queen">Q</string>
     <string name="card_king">K</string>
+    <!-- Droit -->
+    <string name="law_civil">Civil Code</string>
+    <string name="law_penal">Criminal Code</string>
+    <string name="law_travail">Labour Code</string>
+    <string name="law_commerce">Commercial Code</string>
+    <string name="law_others">Other codes</string>
+    <string name="law_search">Search</string>
+    <string name="law_search_title">Search all codes (French texts)</string>
+    <string name="law_hint">Word or article number</string>
+    <string name="law_space">Space</string>
+    <string name="law_erase">Delete</string>
+    <string name="law_clear">Clear</string>
+    <string name="law_keyboard_tip">The HID HOP keyboard on your iPhone works too: just type.</string>
+    <string name="law_type_more">Type at least 2 letters</string>
+    <string name="law_searching">Searching…</string>
+    <string name="law_source">Légifrance texts (DILA) as of %1$s, Open Licence. For information only: the Journal officiel is authoritative.</string>
+    <string name="law_article">Article %1$s</string>
+    <string name="law_since">In force since %1$s</string>
+    <string name="law_article_help">▲ ▼ scroll      ◀ ▶ previous or next article      Back: contents</string>
+    <string name="law_preparing">Preparing the codes…</string>
+    <string name="law_preparing_text">Only once, after each update.</string>
+    <string name="law_error">Codes unavailable</string>
+    <string name="law_error_text">Check the free space on the stick, then try again.</string>
+    <plurals name="law_articles">
+        <item quantity="one">%1$d article</item>
+        <item quantity="other">%1$d articles</item>
+    </plurals>
+    <plurals name="law_results">
+        <item quantity="one">%1$s result</item>
+        <item quantity="other">%1$s results</item>
+    </plurals>
 </resources>

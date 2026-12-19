@@ -19,12 +19,16 @@ Puis appuyer sur la touche Accueil et choisir FUGA.
 `keystore/test.keystore` est une clé de **test publique**. Ne jamais distribuer de clé HDMI avec elle :
 la version finale utilisera une signature privée, rangée dans les secrets GitHub.
 
+## Codes de droit
+Textes officiels de la base LEGI (DILA, Licence Ouverte 2.0), embarqués dans `app/src/main/assets/codes.bin`.
+Pour les mettre à jour : **Actions** > **Codes de droit** > **Run workflow**, puis relancer **APK**.
+
 ## Étapes
 1. [x] Accueil
 2. [ ] Test sur la clé
 3. [x] Premier démarrage
 4. [x] Games (jetons fictifs uniquement)
-5. [ ] Droit
+5. [x] Droit
 6. [ ] Catalogue
 7. [ ] Files
 8. [ ] Settings

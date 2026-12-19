@@ -101,4 +101,35 @@
     <string name="card_jack">V</string>
     <string name="card_queen">D</string>
     <string name="card_king">R</string>
+    <!-- Droit -->
+    <string name="law_civil">Code civil</string>
+    <string name="law_penal">Code pénal</string>
+    <string name="law_travail">Code du travail</string>
+    <string name="law_commerce">Code de commerce</string>
+    <string name="law_others">Autres codes</string>
+    <string name="law_search">Rechercher</string>
+    <string name="law_search_title">Rechercher dans tous les codes</string>
+    <string name="law_hint">Mot ou numéro d\'article</string>
+    <string name="law_space">Espace</string>
+    <string name="law_erase">Effacer</string>
+    <string name="law_clear">Vider</string>
+    <string name="law_keyboard_tip">Le clavier de HID HOP sur l\'iPhone marche aussi : tapez directement.</string>
+    <string name="law_type_more">Tapez au moins 2 lettres</string>
+    <string name="law_searching">Recherche…</string>
+    <string name="law_source">Textes Légifrance (DILA) au %1$s, Licence Ouverte. À titre d\'information : seul le Journal officiel fait foi.</string>
+    <string name="law_article">Article %1$s</string>
+    <string name="law_since">En vigueur depuis le %1$s</string>
+    <string name="law_article_help">▲ ▼ défiler      ◀ ▶ article précédent ou suivant      Retour : sommaire</string>
+    <string name="law_preparing">Préparation des codes…</string>
+    <string name="law_preparing_text">Une seule fois, après chaque mise à jour.</string>
+    <string name="law_error">Codes indisponibles</string>
+    <string name="law_error_text">Vérifiez l\'espace libre sur la clé, puis réessayez.</string>
+    <plurals name="law_articles">
+        <item quantity="one">%1$d article</item>
+        <item quantity="other">%1$d articles</item>
+    </plurals>
+    <plurals name="law_results">
+        <item quantity="one">%1$s résultat</item>
+        <item quantity="other">%1$s résultats</item>
+    </plurals>
 </resources>

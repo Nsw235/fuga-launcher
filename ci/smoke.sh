@@ -34,9 +34,24 @@ key DPAD_CENTER; shot jeux-9-main
 key DPAD_RIGHT; key DPAD_CENTER; shot jeux-10-fin
 for i in 1 2 3 4 5 6 7 8; do key DPAD_CENTER; done; shot jeux-11-suite
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
+# Droit
+key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot droit-0-ouverture; sleep 15; shot droit-1-accueil
+key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; key DPAD_CENTER; shot droit-2-sommaire
+key DPAD_CENTER; key DPAD_CENTER; key DPAD_CENTER; shot droit-3-plus-bas
+for i in 1 2 3 4; do key BACK; done; shot droit-4-retour
+key BACK; shot droit-5-accueil
+key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot droit-6-clavier
+adb shell input text "conges%spayes"; sleep 4; shot droit-7-recherche
+for i in 1 2 3 4 5 6 7 8 9 10; do key DPAD_RIGHT; done; key DPAD_DOWN; shot droit-8-resultat
+key DPAD_CENTER; shot droit-9-article
+key DPAD_RIGHT; key DPAD_DOWN; shot droit-10-suivant
+key BACK; shot droit-11-retour
+for i in $(seq 12); do adb shell input keyevent DEL; done; adb shell input text "L3121-27"; sleep 4; shot droit-12-numero
+adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
+key DPAD_LEFT; key DPAD_LEFT
 # Panneaux de l'accueil
-key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot 2-bientot
-key BACK; key DPAD_UP; key DPAD_CENTER; shot 3-stream
+key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; shot 2-bientot
+key BACK; key DPAD_UP; key DPAD_UP; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot 3-stream
 key DPAD_DOWN; key DPAD_CENTER; shot 4-non-installee
 key BACK; key DPAD_DOWN; key DPAD_DOWN; shot 5-settings
 # Sans aucune action : l'aide télécommande doit apparaître seule, puis retour à la langue ; on choisit l'anglais.

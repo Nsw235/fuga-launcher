@@ -26,6 +26,8 @@ android {
         }
     }
 
+    androidResources { noCompress += "bin" } // codes.bin est déjà compressé
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
