@@ -28,4 +28,25 @@
     <string name="cd_vpn_off">VPN inactif</string>
     <string name="cd_remote_on">Télécommande connectée</string>
     <string name="cd_remote_off">Télécommande déconnectée</string>
+    <!-- Premier démarrage -->
+    <string name="setup_starting">Démarrage…</string>
+    <string name="setup_language" translatable="false">Langue / Language</string>
+    <string name="setup_french" translatable="false">Français</string>
+    <string name="setup_english" translatable="false">English</string>
+    <string name="setup_remote_title">Connexion de la\ntélécommande</string>
+    <string name="setup_remote_text">Ouvrez HID HOP\net entrez le code PIN\nde votre carte.</string>
+    <string name="setup_net_title">Connexion Internet</string>
+    <string name="setup_net_other">Autre réseau…</string>
+    <string name="setup_net_choose">Choisir un réseau…</string>
+    <string name="setup_net_skip">Continuer sans Internet</string>
+    <string name="setup_net_wifi">Wi-Fi connecté</string>
+    <string name="setup_net_wired">Connecté par câble</string>
+    <string name="setup_vpn_title" translatable="false">Proton VPN</string>
+    <string name="setup_vpn_text">Connectez-vous avec\nvotre compte Proton VPN.</string>
+    <string name="setup_vpn_missing">Proton VPN n\'est pas\nencore installée.</string>
+    <string name="setup_vpn_login">Se connecter</string>
+    <string name="setup_skip">Passer</string>
+    <string name="setup_vpn_already">Déjà connecté</string>
+    <string name="setup_done_title">C\'est prêt !</string>
+    <string name="setup_done_text">Vous arrivez\nà l\'écran d\'accueil.</string>
 </resources>

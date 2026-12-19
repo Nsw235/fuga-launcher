@@ -1,0 +1,34 @@
+<resources>
+    <string name="stremio_desc">Movies, series and live TV</string>
+    <string name="smarttube_desc">Ad-free YouTube</string>
+    <string name="telegram_desc">Fast, secure messages</string>
+    <string name="signal_desc">Encrypted communication</string>
+    <string name="not_installed">Not installed</string>
+    <string name="missing_title">%1$s is not installed</string>
+    <string name="missing_text">Install the app on the stick, then try again.</string>
+    <string name="soon_title">Coming soon</string>
+    <string name="soon_text">%1$s is coming in a future version of FUGA.</string>
+    <string name="open_failed">Couldn\'t open %1$s.</string>
+    <string name="cd_network_on">Network connected</string>
+    <string name="cd_network_off">Network disconnected</string>
+    <string name="cd_vpn_on">VPN on</string>
+    <string name="cd_vpn_off">VPN off</string>
+    <string name="cd_remote_on">Remote connected</string>
+    <string name="cd_remote_off">Remote disconnected</string>
+    <string name="setup_starting">Starting…</string>
+    <string name="setup_remote_title">Connect the\nremote</string>
+    <string name="setup_remote_text">Open HID HOP\nand enter the PIN code\nfrom your card.</string>
+    <string name="setup_net_title">Internet connection</string>
+    <string name="setup_net_other">Other network…</string>
+    <string name="setup_net_choose">Choose a network…</string>
+    <string name="setup_net_skip">Continue without Internet</string>
+    <string name="setup_net_wifi">Wi-Fi connected</string>
+    <string name="setup_net_wired">Wired connection</string>
+    <string name="setup_vpn_text">Sign in with your\nProton VPN account.</string>
+    <string name="setup_vpn_missing">Proton VPN is not\ninstalled yet.</string>
+    <string name="setup_vpn_login">Sign in</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_vpn_already">Already signed in</string>
+    <string name="setup_done_title">All set!</string>
+    <string name="setup_done_text">Taking you to\nthe home screen.</string>
+</resources>

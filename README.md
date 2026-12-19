@@ -12,6 +12,9 @@ Les captures du dernier build sont sur la branche `apercu`.
 
 Puis appuyer sur la touche Accueil et choisir FUGA.
 
+## Rejouer le premier démarrage
+    adb shell pm clear tv.fuga.launcher
+
 ## Signature
 `keystore/test.keystore` est une clé de **test publique**. Ne jamais distribuer de clé HDMI avec elle :
 la version finale utilisera une signature privée, rangée dans les secrets GitHub.
@@ -19,7 +22,7 @@ la version finale utilisera une signature privée, rangée dans les secrets GitH
 ## Étapes
 1. [x] Accueil
 2. [ ] Test sur la clé
-3. [ ] Premier démarrage
+3. [x] Premier démarrage
 4. [ ] Games
 5. [ ] Droit
 6. [ ] Catalogue

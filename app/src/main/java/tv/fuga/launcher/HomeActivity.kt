@@ -1,15 +1,11 @@
 package tv.fuga.launcher
 
-import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.Settings
-import android.util.TypedValue
 import android.view.Gravity
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -17,12 +13,9 @@ import android.widget.ImageView
 import android.widget.TextClock
 import android.widget.TextView
 import kotlin.math.min
-import kotlin.math.roundToInt
 
 /** Accueil FUGA. Toutes les cotes sont celles de la maquette 1920 x 1080, mises à l'échelle de l'écran. */
-class HomeActivity : Activity() {
-    private var k = 1f
-    private lateinit var root: FrameLayout
+class HomeActivity : StageActivity() {
     private lateinit var stage: FrameLayout
     private lateinit var monitor: StatusMonitor
     private lateinit var wifi: ImageView
@@ -34,21 +27,13 @@ class HomeActivity : Activity() {
     private val tiles = mutableListOf<View>()
     private var overlay: View? = null
     private var lastFocus = 5
+    private val builtLanguage by lazy { prefs.language }
     private var status = StatusMonitor.Status()
-
-    private val regular = Typeface.create("sans-serif", Typeface.NORMAL)
-    private val medium = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
-        setContentView(root)
+        builtLanguage // langue de cet écran, comparée au retour du premier démarrage
         monitor = StatusMonitor(this) { status = it; showStatus() }
-        root.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, oR, ob ->
-            if (r - l > 0 && b - t > 0 && (r - l != oR - ol || b - t != ob - ot)) {
-                root.post { build(r - l, b - t) }
-            }
-        }
     }
 
     override fun onStart() { super.onStart(); monitor.start() }
@@ -56,6 +41,11 @@ class HomeActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (!prefs.setupDone) {
+            startActivity(Intent(this, SetupActivity::class.java))
+            return
+        }
+        if (prefs.language != builtLanguage) { recreate(); return }
         if (overlay == null) tiles.getOrNull(lastFocus)?.requestFocus()
     }
 
@@ -64,43 +54,13 @@ class HomeActivity : Activity() {
         closeOverlay()
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        @Suppress("DEPRECATION")
-        if (hasFocus) window.decorView.systemUiVisibility =
-            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-    }
-
     /** Retour ferme le panneau ouvert ; sur l'accueil, il ne fait rien. */
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() { closeOverlay() }
 
     // --- Construction de l'écran ---
 
-    private fun px(v: Float) = (v * k).roundToInt()
-
-    private fun ViewGroup.place(v: View, x: Float, y: Float, w: Float, h: Float) {
-        addView(v, FrameLayout.LayoutParams(px(w), px(h)).apply { leftMargin = px(x); topMargin = px(y) })
-    }
-
-    private fun image(res: Int) = ImageView(this).apply {
-        setImageResource(res)
-        scaleType = ImageView.ScaleType.FIT_XY
-    }
-
-    private fun <T : TextView> T.styled(size: Float, face: Typeface, align: Int = Gravity.START): T = apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, size * k)
-        typeface = face
-        setTextColor(Color.WHITE)
-        gravity = align or Gravity.CENTER_VERTICAL
-        includeFontPadding = false
-        maxLines = 2
-    }
-
-    private fun build(w: Int, h: Int) {
-        k = min(w / 1920f, h / 1080f)
+    override fun build() {
         overlay = null
         root.removeAllViews()
         tiles.clear()
@@ -111,8 +71,8 @@ class HomeActivity : Activity() {
         stage = FrameLayout(this)
         root.addView(stage, FrameLayout.LayoutParams(px(1920f), px(1080f), Gravity.CENTER))
 
-        stage.place(image(R.drawable.logo_word), 46f, 71f, 190f, 53.5f)
-        stage.place(image(R.drawable.logo_crown), 252f, 56f, 84f, 69.5f)
+        stage.place(image(R.drawable.logo_word), 46f, 70.5f, 190f, 54f)
+        stage.place(image(R.drawable.logo_crown), 252f, 55f, 85f, 70.7f)
 
         stage.place(TextClock(this).styled(45f, regular).apply {
             format12Hour = "HH:mm"
@@ -150,20 +110,6 @@ class HomeActivity : Activity() {
         v.nextFocusUpId = id(if (i >= 4) i - 4 else i)
         v.nextFocusDownId = id(if (i < 8) min(i + 4, tiles.lastIndex) else i)
         v.setOnFocusChangeListener { _, has -> if (has) lastFocus = i }
-    }
-
-    /** Vue sélectionnable aux flèches et au survol de la souris. */
-    private fun <T : View> focusable(v: T): T = v.apply {
-        id = View.generateViewId()
-        background = TileDrawable(k)
-        isFocusable = true
-        isFocusableInTouchMode = true
-        isClickable = true
-        defaultFocusHighlightEnabled = false
-        setOnHoverListener { view, e ->
-            if (e.actionMasked == MotionEvent.ACTION_HOVER_ENTER) view.requestFocus()
-            false
-        }
     }
 
     private fun showStatus() {
