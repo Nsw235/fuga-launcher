@@ -153,7 +153,7 @@ class DroitActivity : StageActivity() {
         isFocusableInTouchMode = true
     }
 
-    private inner class Rows(val rows: List<Row>, val height: Float) : BaseAdapter() {
+    private inner class Rows(val rows: List<Row>, val rowHeight: Float) : BaseAdapter() {
         override fun getCount() = rows.size
         override fun getItem(i: Int) = rows[i]
         override fun getItemId(i: Int) = i.toLong()
@@ -161,7 +161,7 @@ class DroitActivity : StageActivity() {
             val r = rows[i]
             val v = LinearLayout(this@DroitActivity).apply {
                 gravity = Gravity.CENTER_VERTICAL
-                layoutParams = AbsListView.LayoutParams(-1, px(height - 2))
+                layoutParams = AbsListView.LayoutParams(-1, px(rowHeight - 2f))
                 contentDescription = r.title
             }
             if (r.icon != 0) v.addView(image(r.icon), LinearLayout.LayoutParams(px(62f), px(62f)).apply { leftMargin = px(44f) })
