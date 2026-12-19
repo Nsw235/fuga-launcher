@@ -15,12 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Télécharger et construire
+      - id: jour
+        run: echo "jour=$(date +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with: { path: work, key: "legi-${{ steps.jour.outputs.jour }}" }
+      - name: Télécharger
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           set -o pipefail
-          { bash tools/legi/fetch.sh && python3 tools/legi/build.py work/all "$(cat work/date)" app/src/main/assets/codes.bin; } 2>&1 | tee log || {
+          bash tools/legi/fetch.sh 2>&1 | tee log || { echo "::error::$(tail -12 log | tr '\n' ' ' | cut -c1-900)"; exit 1; }
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with: { path: work, key: "legi-${{ steps.jour.outputs.jour }}" }
+      - name: Construire
+        run: |
+          set -o pipefail
+          python3 tools/legi/build.py work/all "$(cat work/date)" app/src/main/assets/codes.bin 2>&1 | tee log || {
             echo "::error::$(tail -12 log | tr '\n' ' ' | cut -c1-900)"
-            echo "::error::$(find work/all -type f 2>/dev/null | head -4 | tr '\n' ' ')"; exit 1; }
+            echo "::error::$(head -c 900 "$(find work/all -path '*struct*LEGITEXT000006070719.xml' | head -1)" | tr '\n' ' ')"; exit 1; }
       - name: Enregistrer
         run: |
           git config user.name "github-actions[bot]"

@@ -47,6 +47,7 @@ def main(src, day, out):
                 found.setdefault(d, []).append(os.path.join(base, d))
                 dirs.remove(d)
     tmp = out + ".db"
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     if os.path.exists(tmp):
         os.remove(tmp)
     db = sqlite3.connect(tmp)
