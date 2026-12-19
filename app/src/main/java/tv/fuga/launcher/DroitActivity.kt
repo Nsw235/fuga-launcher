@@ -19,6 +19,7 @@ import android.widget.ListView
 import android.widget.ScrollView
 import android.widget.TextView
 import java.util.concurrent.Executors
+import kotlin.math.min
 
 /** Codes français hors ligne : sommaire, articles et recherche. */
 class DroitActivity : StageActivity() {
@@ -74,6 +75,7 @@ class DroitActivity : StageActivity() {
 
     override fun build() {
         plainStage(68f)
+        stage.clipChildren = true
         scroll = null; field = null; count = null; results = null
         token++
         head = TextView(this).styled(34f, regular, Gravity.END).apply {
@@ -131,12 +133,15 @@ class DroitActivity : StageActivity() {
 
     private fun list(p: Page, rows: List<Row>, height: Float) {
         val v = listView(rows, height)
-        stage.place(v, 84f, 170f, 1752f, 820f)
+        stage.place(v, 84f, 170f, 1752f, fit(rows.size, height, 820f))
         v.setOnItemClickListener { _, _, i, _ -> p.selected = i; rows[i].open() }
         v.requestFocus()
         v.setSelectionFromTop(p.selected, if (p.selected > 2) px(height * 2) else 0)
         if (p.selected <= 2) v.setSelection(p.selected)
     }
+
+    /** Hauteur d'un nombre entier de lignes. */
+    private fun fit(rows: Int, height: Float, max: Float) = min(rows, (max / height).toInt()) * height
 
     private fun listView(rows: List<Row>, height: Float) = ListView(this).apply {
         adapter = Rows(rows, height)
@@ -144,6 +149,7 @@ class DroitActivity : StageActivity() {
             setColor(0xFF2C2E35.toInt()); cornerRadius = 8 * k; setStroke(px(3f).coerceAtLeast(1), Color.WHITE)
         }
         setDrawSelectorOnTop(false)
+        setBackgroundColor(0xFF0D0E10.toInt())
         divider = ColorDrawable(0xFF232529.toInt())
         dividerHeight = px(2f).coerceAtLeast(1)
         isVerticalScrollBarEnabled = false
@@ -176,7 +182,7 @@ class DroitActivity : StageActivity() {
             })
             v.addView(box, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = px(if (r.icon != 0) 56f else 44f); rightMargin = px(24f) })
             if (r.end != null) v.addView(TextView(this@DroitActivity).styled(28f, regular).apply { text = r.end; maxLines = 1; setTextColor(0xFF8F9196.toInt()) })
-            v.addView(TextView(this@DroitActivity).styled(54f, regular, Gravity.CENTER_HORIZONTAL).apply { text = "›"; setTextColor(0xFF9A9CA1.toInt()) },
+            v.addView(TextView(this@DroitActivity).styled(72f, regular, Gravity.CENTER_HORIZONTAL).apply { text = "›"; setTextColor(0xFF9A9CA1.toInt()) },
                 LinearLayout.LayoutParams(px(84f), -2))
             return v
         }
@@ -293,7 +299,7 @@ class DroitActivity : StageActivity() {
         val rows = hits.map { h -> Row("${h.num.ifEmpty { "Article" }} · ${h.code}", h.excerpt) {} }
         val v = listView(rows, 122f)
         v.setOnItemClickListener { _, _, i, _ -> p.selected = i; p.inResults = true; go(Page.Article(hits[i].id)) }
-        stage.place(v, 830f, 225f, 1006f, 760f)
+        stage.place(v, 830f, 225f, 1006f, fit(rows.size, 122f, 760f))
         results = v
         if (p.inResults) {
             v.requestFocus()

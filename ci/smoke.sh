@@ -39,7 +39,7 @@ key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot droit-0-ouverture; sleep 1
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; key DPAD_CENTER; shot droit-2-sommaire
 key DPAD_CENTER; key DPAD_CENTER; key DPAD_CENTER; shot droit-3-plus-bas
 for i in 1 2 3 4; do key BACK; done; shot droit-4-retour
-key BACK; shot droit-5-accueil
+shot droit-5-accueil
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot droit-6-clavier
 adb shell input text "conges%spayes"; sleep 4; shot droit-7-recherche
 for i in 1 2 3 4 5 6 7 8 9 10; do key DPAD_RIGHT; done; key DPAD_DOWN; shot droit-8-resultat
