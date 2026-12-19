@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">FUGA</string>
+    <string name="tile_internet">INTERNET</string>
+    <string name="tile_tor">TOR</string>
+    <string name="tile_vpn">VPN</string>
+    <string name="tile_stream">STREAM</string>
+    <string name="tile_cast">CAST</string>
+    <string name="tile_games">GAMES</string>
+    <string name="tile_messaging">MESSAGING</string>
+    <string name="tile_droit">DROIT</string>
+    <string name="tile_files">FILES</string>
+    <string name="tile_apps">APPS</string>
+    <string name="tile_settings">SETTINGS</string>
+    <string name="stremio_desc">Films, séries et TV en direct</string>
+    <string name="smarttube_desc">YouTube sans publicité</string>
+    <string name="telegram_desc">Messages sécurisés et rapides</string>
+    <string name="signal_desc">Communication chiffrée</string>
+    <string name="not_installed">Non installée</string>
+    <string name="missing_title">%1$s n\'est pas installée</string>
+    <string name="missing_text">Installe l\'application sur la clé, puis réessaie.</string>
+    <string name="soon_title">Bientôt</string>
+    <string name="soon_text">%1$s arrive dans une prochaine version de FUGA.</string>
+    <string name="open_failed">Impossible d\'ouvrir %1$s.</string>
+    <string name="ok">OK</string>
+    <string name="cd_network_on">Réseau connecté</string>
+    <string name="cd_network_off">Réseau déconnecté</string>
+    <string name="cd_vpn_on">VPN actif</string>
+    <string name="cd_vpn_off">VPN inactif</string>
+    <string name="cd_remote_on">Télécommande connectée</string>
+    <string name="cd_remote_off">Télécommande déconnectée</string>
+</resources>

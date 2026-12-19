@@ -1,1 +1,29 @@
-# fuga-launcher
+# FUGA Launcher
+
+Launcher Android TV pour la clé H96 Max RK3518 (Android 14). Kotlin, vues Android natives, sans dépendance.
+
+## Récupérer l'APK
+Onglet **Actions** > dernier build vert > **Artifacts** > `fuga-launcher-apk`.
+Les captures du dernier build sont sur la branche `apercu`.
+
+## Installer sur la clé
+    adb connect IP_DE_LA_CLE
+    adb install -r app-debug.apk
+
+Puis appuyer sur la touche Accueil et choisir FUGA.
+
+## Signature
+`keystore/test.keystore` est une clé de **test publique**. Ne jamais distribuer de clé HDMI avec elle :
+la version finale utilisera une signature privée, rangée dans les secrets GitHub.
+
+## Étapes
+1. [x] Accueil
+2. [ ] Test sur la clé
+3. [ ] Premier démarrage
+4. [ ] Games
+5. [ ] Droit
+6. [ ] Catalogue
+7. [ ] Files
+8. [ ] Settings
+9. [ ] Menu FUGA et chargements
+10. [ ] Anglais
