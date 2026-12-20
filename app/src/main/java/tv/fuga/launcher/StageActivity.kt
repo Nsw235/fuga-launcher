@@ -1,6 +1,12 @@
 package tv.fuga.launcher
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.view.KeyEvent
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
@@ -139,7 +145,96 @@ abstract class StageActivity : Activity() {
 
     protected companion object {
         const val SOFT = 0xFFDCDDDF.toInt()
+        private const val LOADING_STEPS = 20
         const val MUTED = 0xFFB3B5B8.toInt()
+    }
+
+    // --- Menu FUGA ---
+
+    /** Le service d'accessibilité capte la touche partout ; s'il est éteint, on propose de l'activer. */
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        if (e.keyCode in MenuService.KEYS && !MenuService.running && prefs.setupDone && ::stage.isInitialized) {
+            if (e.action == KeyEvent.ACTION_UP && overlay == null) offerMenu()
+            return true
+        }
+        return super.dispatchKeyEvent(e)
+    }
+
+    protected fun offerMenu() = dialog(getString(R.string.m_title), getString(R.string.m_text),
+        getString(if (MenuService.running) R.string.set_android else R.string.m_enable) to { openAndroid(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
+        getString(R.string.m_refused) to {
+            dialog(getString(R.string.m_refused), getString(R.string.m_refused_text),
+                getString(R.string.app_open) to { openAndroid(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) },
+                getString(R.string.close) to {})
+        },
+        getString(R.string.close) to {})
+
+    /** Essaie chaque page d'Android dans l'ordre, puis les réglages généraux. */
+    fun openAndroid(vararg pages: Intent) {
+        for (i in pages.toList() + Intent(Settings.ACTION_SETTINGS)) {
+            try { startActivity(i); return } catch (_: Exception) { }
+        }
+        message(getString(R.string.open_failed, "Android"), "")
+    }
+
+    // --- Écran de chargement ---
+
+    private val loadingTimer = Handler(Looper.getMainLooper())
+    private var loadingView: View? = null
+
+    /** Couvre l'écran une petite seconde, puis lance [open]. Retour annule. */
+    protected fun loading(title: String? = null, art: Int? = null, open: () -> Unit) {
+        closeOverlay()
+        loadingTimer.removeCallbacksAndMessages(null)
+        stage.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        val full = FrameLayout(this).apply { setBackgroundColor(0xFF060708.toInt()); isClickable = true; isFocusable = true; isFocusableInTouchMode = true; defaultFocusHighlightEnabled = false }
+        val box = FrameLayout(this)
+        if (art != null) {
+            full.addView(ImageView(this).apply { setImageResource(art); scaleType = ImageView.ScaleType.CENTER_CROP }, FrameLayout.LayoutParams(-1, -1))
+            full.addView(View(this).apply {
+                background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x33000000, 0x55000000, 0xE6000000.toInt()))
+            }, FrameLayout.LayoutParams(-1, -1))
+            box.place(TextView(this).styled(110f, medium, Gravity.CENTER_HORIZONTAL).apply { text = title; fit() }, 160f, 580f, 1600f, 150f)
+        } else {
+            box.place(image(R.drawable.logo_crown), 810f, 250f, 300f, 250f)
+            box.place(image(R.drawable.logo_word).apply { setColorFilter(0xFFC3C4C7.toInt()) }, 788f, 545f, 345f, 98f)
+        }
+        val y = if (art != null) 800f else 770f
+        val w = if (art != null) 1200f else 800f
+        val h = if (art != null) 34f else 24f
+        fun bar(color: Int) = View(this).apply { background = GradientDrawable().apply { setColor(color); cornerRadius = h / 2 * k } }
+        box.place(bar(0xFF45464A.toInt()), 960f - w / 2, y, w, h)
+        val fill = bar(0xFFF4F4F5.toInt())
+        box.place(fill, 960f - w / 2, y, h, h)
+        box.place(TextView(this).styled(if (art != null) 44f else 40f, regular, Gravity.CENTER_HORIZONTAL).apply {
+            setText(if (art != null) R.string.preparing else R.string.loading)
+            setTextColor(if (art != null) 0xFFF0B27A.toInt() else 0xFFD0D1D3.toInt())
+            fit()
+        }, 260f, y + 65f, 1400f, 64f)
+        full.addView(box, FrameLayout.LayoutParams(px(1920f), px(1080f), Gravity.CENTER))
+        root.addView(full, FrameLayout.LayoutParams(-1, -1))
+        overlay = full
+        loadingView = full
+        full.requestFocus()
+        var step = 0
+        loadingTimer.post(object : Runnable {
+            override fun run() {
+                if (overlay !== full) return
+                step++
+                fill.layoutParams = fill.layoutParams.apply { width = px(h + (w - h) * step / LOADING_STEPS) }
+                if (step < LOADING_STEPS) { loadingTimer.postDelayed(this, 45); return }
+                open()
+                // L'appli n'a pas pris l'écran : on rend la main.
+                loadingTimer.postDelayed({ if (overlay === full) closeOverlay() }, 6000)
+            }
+        })
+    }
+
+    override fun onStop() {
+        super.onStop()
+        loadingTimer.removeCallbacksAndMessages(null)
+        if (loadingView != null && overlay === loadingView) closeOverlay()
+        loadingView = null
     }
 
     // --- Panneaux ---

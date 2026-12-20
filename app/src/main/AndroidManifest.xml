@@ -12,6 +12,12 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- Fichiers : téléchargements, documents et clé USB ; détail du stockage par appli. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
@@ -40,6 +46,7 @@
         android:banner="@drawable/banner"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
         android:theme="@style/FugaTheme">
         <activity
             android:name=".HomeActivity"
@@ -101,6 +108,36 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|touchscreen|uiMode"
             android:exported="false"
             android:screenOrientation="landscape" />
+        <activity
+            android:name=".FilesActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|touchscreen|uiMode"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name=".ViewerActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|touchscreen|uiMode"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name=".StorageActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|touchscreen|uiMode"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <service
+            android:name=".MenuService"
+            android:exported="true"
+            android:label="@string/m_title"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/menu_service" />
+        </service>
+        <provider
+            android:name=".SharedFiles"
+            android:authorities="tv.fuga.launcher.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <receiver android:name=".InstallReceiver" android:exported="false" />
     </application>
 </manifest>

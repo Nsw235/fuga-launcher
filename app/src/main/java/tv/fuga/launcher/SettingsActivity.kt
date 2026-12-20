@@ -160,7 +160,8 @@ class SettingsActivity : StageActivity() {
         1 -> listOf(
             Row(getString(R.string.set_status), getString(if (status.remote) R.string.set_connected else R.string.set_disconnected), dot = status.remote),
             Row(getString(R.string.set_pair), arrow = true) { open(Settings.ACTION_BLUETOOTH_SETTINGS) },
-            Row(getString(R.string.set_help), arrow = true) { dialog("HID HOP", getString(R.string.set_help_text), getString(R.string.ok) to {}) }
+            Row(getString(R.string.set_help), arrow = true) { dialog("HID HOP", getString(R.string.set_help_text), getString(R.string.ok) to {}) },
+            Row(getString(R.string.m_title), getString(if (MenuService.running) R.string.on else R.string.off), dot = MenuService.running) { offerMenu() }
         )
         2 -> listOf(
             Row(getString(R.string.set_status), getString(if (status.vpn) R.string.set_protected else R.string.set_unprotected), dot = status.vpn),

@@ -41,6 +41,7 @@ object Installer {
     var confirm: Intent? = null
 
     fun state(app: CatalogueApp) = states[app.id]
+    val busy get() = states.isNotEmpty()
 
     private fun set(app: CatalogueApp, s: State?) = main.post {
         if (s == null) { states.remove(app.id); jobs.remove(app.id) } else states[app.id] = s

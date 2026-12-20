@@ -26,13 +26,14 @@ class GamesActivity : StageActivity() {
         val packages: List<String> = emptyList(), val publisher: String? = null,
         /** Dessin simple centré, au lieu d'une image pleine largeur. */
         val icon: Boolean = false,
+        /** Image de l'écran de chargement, si elle est meilleure que celle de la vignette. */
+        val splash: Int? = null,
     )
 
     private val games = listOf(
         Game("FUGA Roulette", Cat.CASINO, R.drawable.game_0, 45f, 235f, 336f, screen = RouletteActivity::class.java),
         Game("FUGA Blackjack", Cat.CASINO, R.drawable.game_1, 403f, 235f, 333f, screen = BlackjackActivity::class.java),
-        // Adresse officielle à confirmer : aucun lien tant qu'elle n'est pas sûre.
-        Game("Braqueurs", Cat.MAFIA, R.drawable.game_2, 760f, 235f, 342f),
+        Game("Braqueurs", Cat.MAFIA, R.drawable.game_2, 760f, 235f, 342f, site = "https://www.braqueurs.fr/", splash = R.drawable.load_braqueurs),
         Game("MPG Football", Cat.FOOTBALL, R.drawable.game_3, 1126f, 235f, 357f,
             site = "https://mpg.football", packages = listOf("com.monpetitgazon.monpetitgazonapp")),
         Game("Online Soccer\nManager", Cat.FOOTBALL, R.drawable.game_4, 1507f, 235f, 368f,
@@ -201,10 +202,10 @@ class GamesActivity : StageActivity() {
     private fun open(g: Game) {
         val label = g.name.replace('\n', ' ')
         if (g.screen != null) { startActivity(Intent(this, g.screen)); return }
-        if (g.site == null) {
-            message(getString(R.string.soon_title), getString(R.string.soon_text, label))
-            return
-        }
+        loading(label, g.splash ?: g.art) { launch(g, label) }
+    }
+
+    private fun launch(g: Game, label: String) {
         val web = Intent(Intent.ACTION_VIEW, Uri.parse(g.site))
         val tries = listOfNotNull(
             appIntent(g, label),

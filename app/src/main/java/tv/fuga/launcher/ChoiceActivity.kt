@@ -129,7 +129,7 @@ class ChoiceActivity : StageActivity() {
 
     private fun choose(e: Entry) {
         if (e.group != null) { startActivity(intent(this, e.group)); return }
-        e.app?.launch(this)?.let { go(it, e.name); return }
+        e.app?.launch(this)?.let { i -> loading { go(i, e.name) }; return }
         val canInstall = e.app != null && (e.app.direct || e.app.playIntent(this) != null)
         val buttons = mutableListOf<Pair<String, () -> Unit>>()
         if (canInstall) buttons += getString(R.string.app_install) to { install(this, e.app!!) }

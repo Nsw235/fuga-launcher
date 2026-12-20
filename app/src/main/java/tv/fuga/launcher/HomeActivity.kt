@@ -46,6 +46,17 @@ class HomeActivity : StageActivity() {
         }
         if (prefs.language != builtLanguage) { recreate(); return }
         if (overlay == null) tiles.getOrNull(lastFocus)?.requestFocus()
+        warnIfFull()
+    }
+
+    /** Une seule fois par démarrage de FUGA : sous 1 Go libre, la clé ralentit. */
+    private fun warnIfFull() {
+        val free = Storage.free()
+        if (warned || overlay != null || tiles.isEmpty() || free >= Storage.KEEP_FREE) return
+        warned = true
+        dialog(getString(R.string.s_low), getString(R.string.s_low_text, Storage.size(this, free)),
+            getString(R.string.f_storage) to { startActivity(Intent(this, StorageActivity::class.java)) },
+            getString(R.string.close) to {})
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -102,6 +113,7 @@ class HomeActivity : StageActivity() {
         linkTiles()
         showStatus()
         tiles[lastFocus].requestFocus()
+        if (prefs.setupDone) warnIfFull()
     }
 
     /** Déplacement aux flèches : on reste sur place aux bords, et DROIT descend vers SETTINGS. */
@@ -139,7 +151,6 @@ class HomeActivity : StageActivity() {
         when (val a = t.action) {
             is Action.Open -> open(a.app, a.id)
             is Action.Choose -> start(ChoiceActivity.intent(this, a.group), getString(t.label))
-            Action.Soon -> message(getString(R.string.soon_title), getString(R.string.soon_text, getString(t.label)))
             is Action.Screen -> start(Intent(this, a.activity), getString(t.label))
         }
     }
@@ -151,7 +162,7 @@ class HomeActivity : StageActivity() {
                 getString(R.string.app_install) to { ChoiceActivity.install(this, CatalogueApp.load(this).first { it.id == id }) },
                 getString(R.string.close) to {})
         } else {
-            start(i, app.label)
+            loading { try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) { message(getString(R.string.open_failed, app.label), "") } }
         }
     }
 
@@ -167,6 +178,7 @@ class HomeActivity : StageActivity() {
     // --- Panneaux ---
 
     private companion object {
+        var warned = false
         val TILE_X = floatArrayOf(94f, 532f, 973f, 1412f)
         val TILE_Y = floatArrayOf(187f, 483f, 777f)
     }

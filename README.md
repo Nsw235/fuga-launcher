@@ -32,6 +32,13 @@ FUGA passe par le Play Store s'il existe, sinon par l'éditeur, et refuse tout f
 Ajouter une langue : copier `res/values/strings.xml` dans `res/values-xx`, le traduire, puis ajouter la langue dans `Languages.kt`.
 La compilation échoue s'il manque un texte.
 
+## Menu FUGA
+Touche **Menu** ou **F12**, partout, une fois le service activé : Réglages > Télécommande > Menu FUGA.
+Pour un test rapide :
+
+    adb shell settings put secure enabled_accessibility_services tv.fuga.launcher/tv.fuga.launcher.MenuService
+    adb shell settings put secure accessibility_enabled 1
+
 ## Étapes
 1. [x] Accueil
 2. [ ] Test sur la clé
@@ -39,7 +46,7 @@ La compilation échoue s'il manque un texte.
 4. [x] Games (jetons fictifs uniquement)
 5. [x] Droit
 6. [x] Catalogue
-7. [ ] Files
+7. [x] Files
 8. [x] Settings
-9. [ ] Menu FUGA et chargements
+9. [x] Menu FUGA et chargements
 10. [x] Langues : français, anglais, espagnol, portugais, allemand, italien

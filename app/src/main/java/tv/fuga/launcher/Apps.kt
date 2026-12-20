@@ -27,7 +27,6 @@ sealed interface Action {
     class Open(val app: ExternalApp, val id: String) : Action
     class Choose(val group: String) : Action
     class Screen(val activity: Class<out android.app.Activity>) : Action
-    data object Soon : Action
 }
 
 class Tile(val label: Int, val icon: Int, val action: Action)
@@ -42,7 +41,7 @@ val TILES = listOf(
     Tile(R.string.tile_games, R.drawable.ic_games, Action.Screen(GamesActivity::class.java)),
     Tile(R.string.tile_messaging, R.drawable.ic_messaging, Action.Choose("messaging")),
     Tile(R.string.tile_droit, R.drawable.ic_droit, Action.Screen(DroitActivity::class.java)),
-    Tile(R.string.tile_files, R.drawable.ic_files, Action.Soon),
+    Tile(R.string.tile_files, R.drawable.ic_files, Action.Screen(FilesActivity::class.java)),
     Tile(R.string.tile_apps, R.drawable.ic_apps, Action.Screen(CatalogueActivity::class.java)),
     Tile(R.string.tile_settings, R.drawable.ic_settings, Action.Screen(SettingsActivity::class.java)),
 )
