@@ -3,14 +3,8 @@ package tv.fuga.launcher
 import android.Manifest
 import android.animation.ObjectAnimator
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.net.wifi.WifiInfo
-import android.net.wifi.WifiManager
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -195,9 +189,17 @@ class SetupActivity : StageActivity() {
     private fun language() {
         languageChosen = true
         text(getString(R.string.setup_language), 233f, 48f, true)
-        val fr = button(getString(R.string.setup_french), 463f, 452f, 124f) { pick("fr") }
-        val en = button(getString(R.string.setup_english), 628f, 452f, 124f) { pick("en") }
-        chain(fr, en, focus = if (prefs.language == "en") 1 else 0)
+        val codes = Languages.ALL.keys.toList()
+        val all = Languages.ALL.entries.mapIndexed { i, (code, name) ->
+            buttonAt(name, 500f + i % 2 * 480, 330f + i / 2 * 146, 440f, 116f, 42f) { pick(code) }
+        }
+        all.forEachIndexed { i, v ->
+            v.nextFocusLeftId = all[if (i % 2 == 1) i - 1 else i].id
+            v.nextFocusRightId = all[if (i % 2 == 0 && i < all.lastIndex) i + 1 else i].id
+            v.nextFocusUpId = all[if (i >= 2) i - 2 else i].id
+            v.nextFocusDownId = all[if (i + 2 <= all.lastIndex) i + 2 else i].id
+        }
+        all[codes.indexOf(prefs.language).coerceAtLeast(0)].requestFocus()
         // Sans télécommande, impossible de choisir : on montre alors comment la relier.
         if (!sawInput) main.postDelayed({ languageChosen = false; show(REMOTE) }, NO_INPUT_MS)
     }
@@ -224,33 +226,10 @@ class SetupActivity : StageActivity() {
 
     // --- Internet ---
 
-    private class Net(val name: String, val locked: Boolean)
-
-    private fun hasLocation() =
-        checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-
-    private fun currentNetwork(): Net? {
-        val cm = getSystemService(ConnectivityManager::class.java)
-        @Suppress("DEPRECATION")
-        val caps = cm.allNetworks.mapNotNull(cm::getNetworkCapabilities)
-            .filter { it.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) }
-        if (caps.any { it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) }) {
-            @Suppress("DEPRECATION")
-            val info = applicationContext.getSystemService(WifiManager::class.java)?.connectionInfo
-            @Suppress("DEPRECATION")
-            val ssid = info?.ssid?.removeSurrounding("\"")
-                ?.takeIf { hasLocation() && it.isNotBlank() && it != WifiManager.UNKNOWN_SSID }
-            val locked = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info != null &&
-                info.currentSecurityType !in listOf(WifiInfo.SECURITY_TYPE_OPEN, WifiInfo.SECURITY_TYPE_UNKNOWN)
-            return Net(ssid ?: getString(R.string.setup_net_wifi), locked)
-        }
-        return if (caps.isEmpty()) null else Net(getString(R.string.setup_net_wired), false)
-    }
-
-    private fun networkKey() = currentNetwork()?.let { "${it.name}/${it.locked}" } ?: "-"
+    private fun networkKey() = CurrentNetwork.of(this)?.let { "${it.name}/${it.locked}" } ?: "-"
 
     private fun network() {
-        val net = currentNetwork()
+        val net = CurrentNetwork.of(this)
         shownNetwork = networkKey()
         text(getString(R.string.setup_net_title), 214f, 48f, true)
         if (net == null) {
@@ -273,7 +252,7 @@ class SetupActivity : StageActivity() {
         if (net.locked) row.place(image(R.drawable.ic_lock), 422f, 32f, 40f, 48f)
         stage.place(row, 714f, 336f, 492f, 112f)
         chain(row, button(getString(R.string.setup_net_other), 531f, 492f, 96f, ::openWifi))
-        if (!askedLocation && !hasLocation()) {
+        if (!askedLocation && !CurrentNetwork.canReadName(this)) {
             askedLocation = true
             requestPermissions(arrayOf(
                 Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION

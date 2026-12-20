@@ -28,6 +28,10 @@ Pour les mettre à jour : **Actions** > **Codes de droit** > **Run workflow**, p
 FUGA passe par le Play Store s'il existe, sinon par l'éditeur, et refuse tout fichier dont la signature diffère.
 **Actions** > **Catalogue** vérifie que les sources marchent toujours.
 
+## Langues
+Ajouter une langue : copier `res/values/strings.xml` dans `res/values-xx`, le traduire, puis ajouter la langue dans `Languages.kt`.
+La compilation échoue s'il manque un texte.
+
 ## Étapes
 1. [x] Accueil
 2. [ ] Test sur la clé
@@ -36,6 +40,6 @@ FUGA passe par le Play Store s'il existe, sinon par l'éditeur, et refuse tout f
 5. [x] Droit
 6. [x] Catalogue
 7. [ ] Files
-8. [ ] Settings
+8. [x] Settings
 9. [ ] Menu FUGA et chargements
-10. [ ] Anglais
+10. [x] Langues : français, anglais, espagnol, portugais, allemand, italien

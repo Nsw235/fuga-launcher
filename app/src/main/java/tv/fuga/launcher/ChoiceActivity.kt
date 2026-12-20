@@ -60,8 +60,8 @@ class ChoiceActivity : StageActivity() {
         stage.place(TextView(this).styled(34f, regular, Gravity.END).apply {
             text = when (group) {
                 "tv" -> getString(R.string.tv_path)
-                "messaging" -> "Messaging"
-                else -> "Stream"
+                "messaging" -> getString(R.string.screen_messages)
+                else -> getString(R.string.screen_stream)
             }
             setTextColor(MUTED)
             maxLines = 1

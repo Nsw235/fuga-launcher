@@ -103,7 +103,7 @@ class CatalogueActivity : StageActivity() {
         cats.forEachIndexed { i, (_, label) ->
             val t = focusable(TextView(this).styled(38f, regular, Gravity.CENTER_HORIZONTAL), tabState())
             t.setText(label)
-            t.maxLines = 1
+            t.fit()
             t.setOnClickListener { tab = i; select(); list?.setSelection(0) }
             stage.place(t, x[i], 170f, w[i], 92f)
             tabs += t
@@ -293,6 +293,8 @@ class CatalogueActivity : StageActivity() {
                 a.direct || a.playIntent(this@CatalogueActivity) != null -> label.setText(R.string.app_install)
                 else -> { label.setText(R.string.app_unavailable); label.setTextColor(0xFF7D7F84.toInt()) }
             }
+            label.fit()
+            label.setPadding(px(10f), 0, px(10f), 0)
             box.addView(label, FrameLayout.LayoutParams(-1, -1))
             return box
         }

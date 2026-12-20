@@ -1,16 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FUGA</string>
+    <string name="app_name" translatable="false">FUGA</string>
+    <string name="setup_language" translatable="false">Langue / Language</string>
+    <string name="setup_vpn_title" translatable="false">Proton VPN</string>
     <string name="tile_internet">INTERNET</string>
     <string name="tile_tor">TOR</string>
     <string name="tile_vpn">VPN</string>
-    <string name="tile_stream">STREAM</string>
-    <string name="tile_cast">CAST</string>
-    <string name="tile_games">GAMES</string>
-    <string name="tile_messaging">MESSAGING</string>
+    <string name="tile_stream">STREAMING</string>
+    <string name="tile_cast">DIFFUSER</string>
+    <string name="tile_games">JEUX</string>
+    <string name="tile_messaging">MESSAGES</string>
     <string name="tile_droit">DROIT</string>
-    <string name="tile_files">FILES</string>
-    <string name="tile_apps">APPS</string>
-    <string name="tile_settings">SETTINGS</string>
+    <string name="tile_files">FICHIERS</string>
+    <string name="tile_apps">APPLIS</string>
+    <string name="tile_settings">RÉGLAGES</string>
+    <string name="screen_stream">Streaming</string>
+    <string name="screen_messages">Messages</string>
     <string name="missing_title">%1$s n\'est pas installée</string>
     <string name="soon_title">Bientôt</string>
     <string name="soon_text">%1$s arrive dans une prochaine version de FUGA.</string>
@@ -22,11 +27,7 @@
     <string name="cd_vpn_off">VPN inactif</string>
     <string name="cd_remote_on">Télécommande connectée</string>
     <string name="cd_remote_off">Télécommande déconnectée</string>
-    <!-- Premier démarrage -->
     <string name="setup_starting">Démarrage…</string>
-    <string name="setup_language" translatable="false">Langue / Language</string>
-    <string name="setup_french" translatable="false">Français</string>
-    <string name="setup_english" translatable="false">English</string>
     <string name="setup_remote_title">Connexion de la\ntélécommande</string>
     <string name="setup_remote_text">Ouvrez HID HOP\net entrez le code PIN\nde votre carte.</string>
     <string name="setup_net_title">Connexion Internet</string>
@@ -35,7 +36,6 @@
     <string name="setup_net_skip">Continuer sans Internet</string>
     <string name="setup_net_wifi">Wi-Fi connecté</string>
     <string name="setup_net_wired">Connecté par câble</string>
-    <string name="setup_vpn_title" translatable="false">Proton VPN</string>
     <string name="setup_vpn_text">Connectez-vous avec\nvotre compte Proton VPN.</string>
     <string name="setup_vpn_missing">Proton VPN n\'est pas\nencore installée.</string>
     <string name="setup_vpn_login">Se connecter</string>
@@ -43,7 +43,6 @@
     <string name="setup_vpn_already">Déjà connecté</string>
     <string name="setup_done_title">C\'est prêt !</string>
     <string name="setup_done_text">Vous arrivez\nà l\'écran d\'accueil.</string>
-    <!-- Jeux -->
     <string name="tab_all">Tous</string>
     <string name="tab_casino">Casino</string>
     <string name="tab_mafia">Mafia</string>
@@ -95,7 +94,6 @@
     <string name="card_jack">V</string>
     <string name="card_queen">D</string>
     <string name="card_king">R</string>
-    <!-- Droit -->
     <string name="law_civil">Code civil</string>
     <string name="law_penal">Code pénal</string>
     <string name="law_travail">Code du travail</string>
@@ -118,15 +116,6 @@
     <string name="law_preparing_text">Une seule fois, après chaque mise à jour.</string>
     <string name="law_error">Codes indisponibles</string>
     <string name="law_error_text">Vérifiez l\'espace libre sur la clé, puis réessayez.</string>
-    <plurals name="law_articles">
-        <item quantity="one">%1$d article</item>
-        <item quantity="other">%1$d articles</item>
-    </plurals>
-    <plurals name="law_results">
-        <item quantity="one">%1$s résultat</item>
-        <item quantity="other">%1$s résultats</item>
-    </plurals>
-    <!-- Catalogue -->
     <string name="cat_featured">À la une</string>
     <string name="cat_web">Navigation</string>
     <string name="cat_stream">Streaming</string>
@@ -170,7 +159,6 @@
     <string name="d_osm">Gestion de club</string>
     <string name="d_strategy">Stratégie</string>
     <string name="d_lichess">Échecs</string>
-    <!-- PlayStation -->
     <string name="ps_title">Jouer à votre PlayStation</string>
     <string name="ps_steps">1. Sur la console, activez la lecture à distance.\n2. Laissez la console allumée ou en mode repos.\n3. Associez la manette à la clé en Bluetooth.\n4. Connectez-vous à votre compte PSN dans l\'appli de Sony.</string>
     <string name="ps_private">Votre mot de passe PSN reste dans l\'appli de Sony : FUGA ne le voit jamais.</string>
@@ -179,9 +167,8 @@
     <string name="ps_missing">L\'appli de Sony manque</string>
     <string name="ps_missing_text">PS Remote Play s\'installe depuis le Play Store, absent de cette clé.</string>
     <string name="d_playstation">Jouer à sa PS4 ou PS5 à distance</string>
-    <!-- TV gratuite et messageries -->
     <string name="tv_free">TV gratuite</string>
-    <string name="tv_path">Stream  ›  TV gratuite</string>
+    <string name="tv_path">Streaming  ›  TV gratuite</string>
     <string name="tv_note">Applis et sites officiels des chaînes. Certaines demandent un compte gratuit et une connexion depuis la France.</string>
     <string name="d_tv_free">Chaînes en direct et replay, gratuit et légal</string>
     <string name="d_molotov">Les chaînes de la TNT réunies, compte gratuit</string>
@@ -198,4 +185,38 @@
     <string name="missing_site">L\'appli ne peut pas être installée sur cette clé. Le site officiel marche dans le navigateur.</string>
     <string name="missing_desktop">Installez l\'appli, ou ouvrez le site. Dans Brave, choisissez alors le menu ⋮ puis « Version pour ordinateur ».</string>
     <string name="web_desktop">Dans Brave, ouvrez le menu ⋮ puis « Version pour ordinateur ». Le site peut refuser cette clé.</string>
+    <string name="set_connection">Connexion</string>
+    <string name="set_remote">Télécommande</string>
+    <string name="set_display">Affichage</string>
+    <string name="set_language">Langue</string>
+    <string name="set_wifi">Réseau Wi-Fi</string>
+    <string name="set_current">Réseau actuel</string>
+    <string name="set_test">Tester la connexion</string>
+    <string name="set_testing">Test en cours…</string>
+    <string name="set_test_ok">Internet marche · %1$d ms</string>
+    <string name="set_test_bad">Pas d\'accès à Internet</string>
+    <string name="set_none">Aucun</string>
+    <string name="set_status">État</string>
+    <string name="set_connected">Connectée</string>
+    <string name="set_disconnected">Déconnectée</string>
+    <string name="set_pair">Associer en Bluetooth</string>
+    <string name="set_help">Revoir l\'aide HID HOP</string>
+    <string name="set_help_text">Branchez le dongle sur la clé, ouvrez HID HOP sur votre iPhone, puis entrez le code PIN de votre carte.</string>
+    <string name="set_protected">Protégé</string>
+    <string name="set_unprotected">Non protégé</string>
+    <string name="set_vpn_open">Ouvrir Proton VPN</string>
+    <string name="set_vpn_block">Bloquer Internet si le VPN est coupé</string>
+    <string name="set_picture">Image et écran</string>
+    <string name="set_again">Refaire le premier démarrage</string>
+    <string name="set_again_text">Vos applis et vos jetons sont conservés.</string>
+    <string name="set_again_go">Refaire</string>
+    <string name="set_android">Tous les réglages Android</string>
+    <plurals name="law_articles">
+        <item quantity="one">%1$d article</item>
+        <item quantity="other">%1$d articles</item>
+    </plurals>
+    <plurals name="law_results">
+        <item quantity="one">%1$s résultat</item>
+        <item quantity="other">%1$s résultats</item>
+    </plurals>
 </resources>

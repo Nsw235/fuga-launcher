@@ -14,6 +14,7 @@ for p in FINE COARSE; do adb shell pm grant tv.fuga.launcher android.permission.
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity
 sleep 1; shot setup-1-chargement
 sleep 6; shot setup-2-langue
+key DPAD_LEFT # l'émulateur est en anglais : on prend le français
 key DPAD_CENTER; shot setup-3-telecommande
 key DPAD_CENTER; shot setup-4-internet
 key DPAD_CENTER; shot setup-5-vpn
@@ -65,7 +66,24 @@ key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot msg-2-whatsapp
 key DPAD_CENTER; sleep 2; shot msg-3-installation; key BACK; key BACK
 key DPAD_DOWN; key DPAD_CENTER; shot msg-4-snapchat
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
-key DPAD_DOWN; shot 5-settings
+key DPAD_DOWN; key DPAD_CENTER; sleep 1; shot reg-1-connexion
+key DPAD_RIGHT; key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; sleep 5; shot reg-2-test
+key DPAD_LEFT; key DPAD_DOWN; shot reg-3-telecommande
+key DPAD_DOWN; shot reg-4-vpn; key DPAD_DOWN; shot reg-5-affichage
+key DPAD_DOWN; key DPAD_RIGHT; shot reg-6-langue
+# On passe par chaque langue ; la sélection doit rester sur la ligne choisie.
+for l in en es pt de it; do
+  key DPAD_DOWN; key DPAD_CENTER; sleep 2; shot lang-$l-reglages
+  key BACK; key BACK; sleep 2; shot lang-$l-accueil
+  if [ $l = de ]; then
+    key DPAD_UP; key DPAD_UP; key DPAD_CENTER; shot lang-de-manque; key BACK
+    key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot lang-de-jeux; key BACK
+    key DPAD_DOWN; key DPAD_CENTER; sleep 1; shot lang-de-applis; key BACK
+    key DPAD_RIGHT
+  fi
+  key DPAD_CENTER; sleep 1; for i in 1 2 3 4; do key DPAD_DOWN; done; key DPAD_RIGHT
+done
+for i in 1 2 3 4 5; do key DPAD_UP; done; key DPAD_CENTER; sleep 2; key BACK; key BACK; sleep 1; shot lang-fr-retour
 # Catalogue : vraie installation de Proton VPN depuis son éditeur (après les autres écrans)
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
 key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot apps-1-liste
@@ -91,7 +109,7 @@ adb shell pm clear tv.fuga.launcher
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity
 sleep 22; shot en-1-aide-auto
 key DPAD_CENTER; shot en-2-langue
-key DPAD_DOWN; key DPAD_CENTER; sleep 2; shot en-3-remote
+key DPAD_CENTER; sleep 2; shot en-3-remote
 key DPAD_CENTER; sleep 2; shot en-4-network
 adb logcat -d > shots/logcat.txt
 if grep -A20 "FATAL EXCEPTION" shots/logcat.txt; then

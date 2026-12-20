@@ -90,6 +90,7 @@ class DroitActivity : StageActivity() {
             center(if (failed) R.string.law_error else R.string.law_preparing, if (failed) R.string.law_error_text else R.string.law_preparing_text)
             return
         }
+        foot.fit()
         foot.text = getString(R.string.law_source, day(d.date))
         when (val p = pages.last()) {
             Page.Home -> home(d, p)

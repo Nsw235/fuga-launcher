@@ -7,7 +7,7 @@ class Prefs(context: Context) {
     private val p = context.getSharedPreferences("fuga", Context.MODE_PRIVATE)
 
     var language: String
-        get() = p.getString("language", "fr")!!
+        get() = p.getString("language", null) ?: Languages.initial()
         set(v) = p.edit().putString("language", v).apply()
 
     var setupDone: Boolean

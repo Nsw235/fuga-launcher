@@ -3,7 +3,6 @@ package tv.fuga.launcher
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -29,9 +28,12 @@ class HomeActivity : StageActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lastFocus = savedInstanceState?.getInt("focus", 5) ?: 5
         builtLanguage // langue de cet écran, comparée au retour du premier démarrage
         monitor = StatusMonitor(this) { status = it; showStatus() }
     }
+
+    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putInt("focus", lastFocus) }
 
     override fun onStart() { super.onStart(); monitor.start() }
     override fun onStop() { monitor.stop(); super.onStop() }
@@ -92,6 +94,7 @@ class HomeActivity : StageActivity() {
             v.place(image(t.icon), 148f, 45f, 120f, 114f)
             v.place(TextView(this).styled(45f, medium, Gravity.CENTER_HORIZONTAL).apply {
                 setText(t.label)
+                fit()
             }, 0f, 192f, 416f, 60f)
             stage.place(v, TILE_X[i % 4], TILE_Y[i / 4], 416f, 274f)
             tiles += v
@@ -138,7 +141,6 @@ class HomeActivity : StageActivity() {
             is Action.Choose -> start(ChoiceActivity.intent(this, a.group), getString(t.label))
             Action.Soon -> message(getString(R.string.soon_title), getString(R.string.soon_text, getString(t.label)))
             is Action.Screen -> start(Intent(this, a.activity), getString(t.label))
-            Action.AndroidSettings -> start(Intent(Settings.ACTION_SETTINGS), getString(t.label))
         }
     }
 

@@ -1,8 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="tile_internet">INTERNET</string>
+    <string name="tile_tor">TOR</string>
+    <string name="tile_vpn">VPN</string>
+    <string name="tile_stream">STREAM</string>
+    <string name="tile_cast">CAST</string>
+    <string name="tile_games">GAMES</string>
+    <string name="tile_messaging">MESSAGING</string>
+    <string name="tile_droit">LAW</string>
+    <string name="tile_files">FILES</string>
+    <string name="tile_apps">APPS</string>
+    <string name="tile_settings">SETTINGS</string>
+    <string name="screen_stream">Stream</string>
+    <string name="screen_messages">Messaging</string>
     <string name="missing_title">%1$s is not installed</string>
     <string name="soon_title">Coming soon</string>
     <string name="soon_text">%1$s is coming in a future version of FUGA.</string>
     <string name="open_failed">Couldn\'t open %1$s.</string>
+    <string name="ok">OK</string>
     <string name="cd_network_on">Network connected</string>
     <string name="cd_network_off">Network disconnected</string>
     <string name="cd_vpn_on">VPN on</string>
@@ -25,7 +40,6 @@
     <string name="setup_vpn_already">Already signed in</string>
     <string name="setup_done_title">All set!</string>
     <string name="setup_done_text">Taking you to\nthe home screen.</string>
-    <!-- Jeux -->
     <string name="tab_all">All</string>
     <string name="tab_casino">Casino</string>
     <string name="tab_mafia">Mafia</string>
@@ -77,7 +91,6 @@
     <string name="card_jack">J</string>
     <string name="card_queen">Q</string>
     <string name="card_king">K</string>
-    <!-- Droit -->
     <string name="law_civil">Civil Code</string>
     <string name="law_penal">Criminal Code</string>
     <string name="law_travail">Labour Code</string>
@@ -100,15 +113,6 @@
     <string name="law_preparing_text">Only once, after each update.</string>
     <string name="law_error">Codes unavailable</string>
     <string name="law_error_text">Check the free space on the stick, then try again.</string>
-    <plurals name="law_articles">
-        <item quantity="one">%1$d article</item>
-        <item quantity="other">%1$d articles</item>
-    </plurals>
-    <plurals name="law_results">
-        <item quantity="one">%1$s result</item>
-        <item quantity="other">%1$s results</item>
-    </plurals>
-    <!-- Catalogue -->
     <string name="cat_featured">Featured</string>
     <string name="cat_web">Browsing</string>
     <string name="cat_stream">Streaming</string>
@@ -152,7 +156,6 @@
     <string name="d_osm">Club management</string>
     <string name="d_strategy">Strategy</string>
     <string name="d_lichess">Chess</string>
-    <!-- PlayStation -->
     <string name="ps_title">Play your PlayStation</string>
     <string name="ps_steps">1. On the console, turn on Remote Play.\n2. Leave the console on or in rest mode.\n3. Pair the controller with the stick over Bluetooth.\n4. Sign in to your PSN account in the Sony app.</string>
     <string name="ps_private">Your PSN password stays in the Sony app: FUGA never sees it.</string>
@@ -161,7 +164,6 @@
     <string name="ps_missing">The Sony app is missing</string>
     <string name="ps_missing_text">PS Remote Play is installed from the Play Store, which this stick lacks.</string>
     <string name="d_playstation">Play your PS4 or PS5 remotely</string>
-    <!-- TV gratuite et messageries -->
     <string name="tv_free">Free TV</string>
     <string name="tv_path">Stream  ›  Free TV</string>
     <string name="tv_note">Official channel apps and sites. Some need a free account and a connection from France.</string>
@@ -180,4 +182,38 @@
     <string name="missing_site">The app cannot be installed on this stick. The official site works in the browser.</string>
     <string name="missing_desktop">Install the app, or open the site. In Brave, then choose the ⋮ menu and “Desktop site”.</string>
     <string name="web_desktop">In Brave, open the ⋮ menu, then “Desktop site”. The site may refuse this stick.</string>
+    <string name="set_connection">Connection</string>
+    <string name="set_remote">Remote</string>
+    <string name="set_display">Display</string>
+    <string name="set_language">Language</string>
+    <string name="set_wifi">Wi-Fi network</string>
+    <string name="set_current">Current network</string>
+    <string name="set_test">Test the connection</string>
+    <string name="set_testing">Testing…</string>
+    <string name="set_test_ok">Internet works · %1$d ms</string>
+    <string name="set_test_bad">No Internet access</string>
+    <string name="set_none">None</string>
+    <string name="set_status">Status</string>
+    <string name="set_connected">Connected</string>
+    <string name="set_disconnected">Disconnected</string>
+    <string name="set_pair">Pair over Bluetooth</string>
+    <string name="set_help">See HID HOP help again</string>
+    <string name="set_help_text">Plug the dongle into the stick, open HID HOP on your iPhone, then enter the PIN code from your card.</string>
+    <string name="set_protected">Protected</string>
+    <string name="set_unprotected">Not protected</string>
+    <string name="set_vpn_open">Open Proton VPN</string>
+    <string name="set_vpn_block">Block Internet if the VPN drops</string>
+    <string name="set_picture">Picture and screen</string>
+    <string name="set_again">Run the first setup again</string>
+    <string name="set_again_text">Your apps and chips are kept.</string>
+    <string name="set_again_go">Start</string>
+    <string name="set_android">All Android settings</string>
+    <plurals name="law_articles">
+        <item quantity="one">%1$d article</item>
+        <item quantity="other">%1$d articles</item>
+    </plurals>
+    <plurals name="law_results">
+        <item quantity="one">%1$s result</item>
+        <item quantity="other">%1$s results</item>
+    </plurals>
 </resources>

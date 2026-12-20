@@ -79,7 +79,7 @@ class RouletteActivity : CasinoActivity() {
         }
         val v = focusable(TextView(this).styled(size, medium, Gravity.CENTER_HORIZONTAL), bg)
         v.text = label
-        v.maxLines = 1
+        v.fit()
         v.setOnClickListener { place(key) }
         stage.place(v, x, y, w, h)
         cells += Cell(key, x, y, w)

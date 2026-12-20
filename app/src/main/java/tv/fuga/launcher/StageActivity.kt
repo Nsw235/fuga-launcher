@@ -81,6 +81,13 @@ abstract class StageActivity : Activity() {
         maxLines = 2
     }
 
+    /** Réduit un texte trop long pour sa case : certaines langues sont plus bavardes que le français. */
+    protected fun TextView.fit(lines: Int = 1) {
+        val size = textSize.roundToInt()
+        maxLines = lines
+        setAutoSizeTextTypeUniformWithConfiguration((size * .6f).roundToInt().coerceAtLeast(1), size.coerceAtLeast(2), 1, TypedValue.COMPLEX_UNIT_PX)
+    }
+
     /** Vue sélectionnable aux flèches et au survol de la souris. */
     protected fun <T : View> focusable(v: T, bg: Drawable = TileDrawable(k)): T = v.apply {
         id = View.generateViewId()
@@ -112,7 +119,7 @@ abstract class StageActivity : Activity() {
     ): TextView {
         val b = focusable(TextView(this).styled(size, regular, Gravity.CENTER_HORIZONTAL), buttonBackground())
         b.text = str
-        b.maxLines = 1
+        b.fit()
         b.setTextColor(SOFT)
         b.setOnClickListener { onClick() }
         stage.place(b, x, y, w, h)
@@ -179,9 +186,10 @@ abstract class StageActivity : Activity() {
 
     protected fun message(title: String, text: String) {
         val box = panel(450f)
-        box.place(TextView(this).styled(46f, medium).apply { this.text = title }, 50f, 130f, 800f, 70f)
+        box.place(TextView(this).styled(46f, medium).apply { this.text = title; fit() }, 50f, 130f, 800f, 70f)
         box.place(TextView(this).styled(34f, regular).apply {
             this.text = text
+            fit(2)
             setTextColor(0xFFB3B3B3.toInt())
         }, 50f, 205f, 800f, 90f)
         val ok = focusable(TextView(this).styled(38f, medium, Gravity.CENTER_HORIZONTAL)).apply {
@@ -198,17 +206,17 @@ abstract class StageActivity : Activity() {
     /** Panneau avec un texte et une rangée de boutons ; chaque bouton ferme le panneau, puis agit. */
     protected fun dialog(title: String, text: String, vararg buttons: Pair<String, () -> Unit>) {
         val box = panel(480f)
-        box.place(TextView(this).styled(46f, medium).apply { this.text = title; maxLines = 1 }, 50f, 130f, 800f, 70f)
+        box.place(TextView(this).styled(46f, medium).apply { this.text = title; fit() }, 50f, 130f, 800f, 70f)
         box.place(TextView(this).styled(30f, regular).apply {
             this.text = text
-            maxLines = 3
             setLineSpacing(0f, 1.2f)
+            fit(3)
             setTextColor(MUTED)
         }, 50f, 200f, 800f, 130f)
         val views = buttons.mapIndexed { i, (label, run) ->
             focusable(TextView(this).styled(34f, regular, Gravity.CENTER_HORIZONTAL), buttonBackground()).apply {
                 this.text = label
-                maxLines = 1
+                fit()
                 setOnClickListener { closeOverlay(); run() }
                 box.place(this, 50f + i * 270, 350f, 250f, 92f)
             }

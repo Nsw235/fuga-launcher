@@ -72,7 +72,7 @@ class GamesActivity : StageActivity() {
         ).forEachIndexed { i, (label, x, w) ->
             val t = focusable(TextView(this).styled(36f, regular, Gravity.CENTER_HORIZONTAL), tabBackground())
             t.setText(label)
-            t.maxLines = 1
+            t.fit()
             t.setOnClickListener { tab = i; filter() }
             stage.place(t, x, 72f, w, 84f)
             tabs += t
@@ -166,7 +166,7 @@ class GamesActivity : StageActivity() {
         fun action(label: Int, x: Float, w: Float, run: () -> Unit) =
             focusable(TextView(this).styled(36f, regular, Gravity.CENTER_HORIZONTAL), buttonBackground()).also { b ->
                 b.setText(label)
-                b.maxLines = 1
+                b.fit()
                 b.setOnClickListener { closeOverlay(); run() }
                 box.place(b, x, 550f, w, 92f)
             }
