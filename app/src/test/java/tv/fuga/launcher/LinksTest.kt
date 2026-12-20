@@ -1,0 +1,13 @@
+package tv.fuga.launcher
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class LinksTest {
+    @Test fun picksHighestVersionNotAlphabetical() {
+        val page = "kiwix-3.9.1.apk kiwix-3.13.0.apk kiwix-3.13.0.apk.sha256 kiwix-3.2.apk"
+        assertEquals("kiwix-3.13.0.apk", Links.newest(page, "kiwix-[0-9.]+\\.apk"))
+        assertNull(Links.newest("rien", "kiwix-[0-9.]+\\.apk"))
+    }
+}

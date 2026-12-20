@@ -54,6 +54,6 @@ val TILES = listOf(
     Tile(R.string.tile_messaging, R.drawable.ic_messaging, Action.Choose(listOf(Apps.telegram, Apps.signal))),
     Tile(R.string.tile_droit, R.drawable.ic_droit, Action.Screen(DroitActivity::class.java)),
     Tile(R.string.tile_files, R.drawable.ic_files, Action.Soon),
-    Tile(R.string.tile_apps, R.drawable.ic_apps, Action.Soon),
+    Tile(R.string.tile_apps, R.drawable.ic_apps, Action.Screen(CatalogueActivity::class.java)),
     Tile(R.string.tile_settings, R.drawable.ic_settings, Action.AndroidSettings),
 )

@@ -54,6 +54,25 @@ key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; shot 2-bientot
 key BACK; key DPAD_UP; key DPAD_UP; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot 3-stream
 key DPAD_DOWN; key DPAD_CENTER; shot 4-non-installee
 key BACK; key DPAD_DOWN; key DPAD_DOWN; shot 5-settings
+# Catalogue : vraie installation de Proton VPN depuis son éditeur (après les autres écrans)
+adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
+key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot apps-1-liste
+for i in 1 2 3 4 5; do key DPAD_DOWN; done; key DPAD_CENTER; shot apps-2-autoriser
+key BACK; adb shell appops set tv.fuga.launcher REQUEST_INSTALL_PACKAGES allow
+key DPAD_CENTER; sleep 1; shot apps-3-telechargement
+for i in $(seq 40); do adb shell dumpsys activity activities | grep -qi "packageinstaller" && break; sleep 3; done; sleep 2; shot apps-4-confirmation
+adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1 || true
+adb shell cat /sdcard/u.xml | python3 -c "
+import re,sys,subprocess
+m=re.search(r'text=\"(?:INSTALL|Install)\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',sys.stdin.read())
+if m:
+    a,b,c,d=map(int,m.groups());subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)])
+else: print('bouton installer introuvable')"
+for i in $(seq 20); do adb shell pm path ch.protonvpn.android > /dev/null 2>&1 && break; sleep 2; done; sleep 4; shot apps-5-installe
+adb shell pm path ch.protonvpn.android || echo "::warning::Proton VPN non installé pendant le test"
+key DPAD_CENTER; shot apps-6-actions
+key BACK; for i in 1 2 3 4 5 6; do key DPAD_UP; done; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_DOWN; shot apps-7-jeux
+key DPAD_UP; key DPAD_UP; key DPAD_CENTER; sleep 1; adb shell input text "tor"; sleep 2; shot apps-8-recherche
 # Sans aucune action : l'aide télécommande doit apparaître seule, puis retour à la langue ; on choisit l'anglais.
 adb shell pm clear tv.fuga.launcher
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity

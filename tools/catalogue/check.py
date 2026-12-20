@@ -64,7 +64,7 @@ for app in json.load(open(ROOT + "/app/src/main/assets/catalogue.json"))["apps"]
             sig = subprocess.run([TOOLS + "/apksigner", "verify", "--print-certs", "--min-sdk-version", "29", "/tmp/a.apk"], capture_output=True, text=True)
             certs = sorted(set(re.findall(r"certificate SHA-256 digest: ([0-9a-f]{64})", sig.stdout)))
             known = app.get("certs", [])
-            ok = pkg[1] in app["packages"] and certs and certs[0] in known
+            ok = pkg[1] in app["packages"] and certs and set(certs) <= set(known)
             bad += not ok
             out.append(f"{'OK' if ok else 'A VERIFIER'} {abi} {u} {pkg[1]} v{pkg[3]} sdk{sdk and sdk[1]} {os.path.getsize('/tmp/a.apk')//10**6}Mo [{abis and abis[1]}] certs={certs}")
         except Exception as e:

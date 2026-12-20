@@ -192,4 +192,31 @@ abstract class StageActivity : Activity() {
         ).forEach { it(ok.id) }
         ok.requestFocus()
     }
+
+    /** Panneau avec un texte et une rangée de boutons ; chaque bouton ferme le panneau, puis agit. */
+    protected fun dialog(title: String, text: String, vararg buttons: Pair<String, () -> Unit>) {
+        val box = panel(480f)
+        box.place(TextView(this).styled(46f, medium).apply { this.text = title; maxLines = 1 }, 50f, 130f, 800f, 70f)
+        box.place(TextView(this).styled(30f, regular).apply {
+            this.text = text
+            maxLines = 3
+            setLineSpacing(0f, 1.2f)
+            setTextColor(MUTED)
+        }, 50f, 200f, 800f, 130f)
+        val views = buttons.mapIndexed { i, (label, run) ->
+            focusable(TextView(this).styled(34f, regular, Gravity.CENTER_HORIZONTAL), buttonBackground()).apply {
+                this.text = label
+                maxLines = 1
+                setOnClickListener { closeOverlay(); run() }
+                box.place(this, 50f + i * 270, 350f, 250f, 92f)
+            }
+        }
+        views.forEachIndexed { i, v ->
+            v.nextFocusUpId = v.id
+            v.nextFocusDownId = v.id
+            v.nextFocusLeftId = views[(i - 1).coerceAtLeast(0)].id
+            v.nextFocusRightId = views[(i + 1).coerceAtMost(views.lastIndex)].id
+        }
+        views.first().requestFocus()
+    }
 }

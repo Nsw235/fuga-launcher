@@ -23,13 +23,18 @@ la version finale utilisera une signature privée, rangée dans les secrets GitH
 Textes officiels de la base LEGI (DILA, Licence Ouverte 2.0), embarqués dans `app/src/main/assets/codes.bin`.
 Pour les mettre à jour : **Actions** > **Codes de droit** > **Run workflow**, puis relancer **APK**.
 
+## Catalogue d'applis
+`app/src/main/assets/catalogue.json` liste les applis, leur source officielle et l'empreinte de signature de l'éditeur.
+FUGA passe par le Play Store s'il existe, sinon par l'éditeur, et refuse tout fichier dont la signature diffère.
+**Actions** > **Catalogue** vérifie que les sources marchent toujours.
+
 ## Étapes
 1. [x] Accueil
 2. [ ] Test sur la clé
 3. [x] Premier démarrage
 4. [x] Games (jetons fictifs uniquement)
 5. [x] Droit
-6. [ ] Catalogue
+6. [x] Catalogue
 7. [ ] Files
 8. [ ] Settings
 9. [ ] Menu FUGA et chargements
