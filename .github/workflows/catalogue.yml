@@ -1,0 +1,23 @@
+name: Catalogue
+# Vérifie que les fichiers des éditeurs existent toujours et gardent la même signature.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/catalogue/**", "app/src/main/assets/catalogue.json"]
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fiches Play Store
+        run: |
+          python3 tools/catalogue/check.py play > play.txt
+          echo "::notice::$(head -8 play.txt | tr '\n' '~')"
+          echo "::notice::$(tail -n +9 play.txt | tr '\n' '~')"
+      - name: Fichiers des éditeurs
+        run: python3 tools/catalogue/check.py apk

@@ -1,0 +1,28 @@
+{
+  "apps": [
+    {"id": "brave", "name": "Brave", "cat": "web", "packages": ["com.brave.browser"],
+     "source": {"type": "github", "url": "https://api.github.com/repos/brave/brave-browser/releases?per_page=30", "arm64-v8a": "^BraveMonoarm64\\.apk$", "armeabi-v7a": "^BraveMonoarm\\.apk$"}},
+    {"id": "tor", "name": "Tor Browser", "cat": "web", "packages": ["org.torproject.torbrowser"],
+     "source": {"type": "json", "field": "binary", "arm64-v8a": "https://aus1.torproject.org/torbrowser/update_3/release/download-android-aarch64.json", "armeabi-v7a": "https://aus1.torproject.org/torbrowser/update_3/release/download-android-armv7.json"}},
+    {"id": "stremio", "name": "Stremio", "cat": "stream", "packages": ["com.stremio.one"],
+     "source": {"type": "index", "url": "https://www.stremio.com/downloads", "arm64-v8a": "https://dl\\.strem\\.io/android/v[0-9.]+-androidTV/com\\.stremio\\.one-[0-9.]+-[0-9]+-arm64-v8a\\.apk", "armeabi-v7a": "https://dl\\.strem\\.io/android/v[0-9.]+-androidTV/com\\.stremio\\.one-[0-9.]+-[0-9]+-armeabi-v7a\\.apk"}},
+    {"id": "telegram", "name": "Telegram", "cat": "chat", "packages": ["org.telegram.messenger", "org.telegram.messenger.web"],
+     "source": {"type": "direct", "any": "https://telegram.org/dl/android/apk"}},
+    {"id": "signal", "name": "Signal", "cat": "chat", "packages": ["org.thoughtcrime.securesms"],
+     "source": {"type": "json", "field": "url", "any": "https://updates.signal.org/android/latest.json"}},
+    {"id": "proton", "name": "Proton VPN", "cat": "web", "packages": ["ch.protonvpn.android"],
+     "source": {"type": "github", "url": "https://api.github.com/repos/ProtonVPN/android-app/releases?per_page=10", "any": "\\.apk$"}},
+    {"id": "smarttube", "name": "SmartTube", "cat": "stream", "packages": ["org.smarttube.stable", "org.smarttube.beta", "com.teamsmart.videomanager.tv", "com.liskovsoft.smarttubetv.beta"],
+     "source": {"type": "github", "url": "https://api.github.com/repos/yuliskov/SmartTube/releases?per_page=15", "arm64-v8a": "(?i)stable.*arm64.*\\.apk$", "armeabi-v7a": "(?i)stable.*armeabi.*\\.apk$"}},
+    {"id": "airscreen", "name": "AirScreen", "cat": "stream", "packages": ["com.ionitech.airscreen"]},
+    {"id": "kiwix", "name": "Kiwix", "cat": "files", "packages": ["org.kiwix.kiwixmobile", "org.kiwix.kiwixmobile.standalone"],
+     "source": {"type": "index", "url": "https://download.kiwix.org/release/kiwix-android/", "any": "kiwix-[0-9.]+\\.apk"}},
+    {"id": "mpg", "name": "MPG Football", "cat": "games", "packages": ["com.monpetitgazon.monpetitgazonapp"]},
+    {"id": "osm", "name": "Online Soccer Manager", "cat": "games", "packages": ["com.gamebasics.osm"]},
+    {"id": "foe", "name": "Forge of Empires", "cat": "games", "packages": ["com.innogames.foeandroid"]},
+    {"id": "elvenar", "name": "Elvenar", "cat": "games", "packages": ["com.innogames.elvenar"]},
+    {"id": "tw2", "name": "Tribal Wars 2", "cat": "games", "packages": ["com.innogames.tw2"]},
+    {"id": "lichess", "name": "Lichess", "cat": "games", "packages": ["org.lichess.mobileV2"],
+     "source": {"type": "github", "url": "https://api.github.com/repos/lichess-org/mobile/releases?per_page=10", "arm64-v8a": "arm64-v8a.*\\.apk$", "armeabi-v7a": "armeabi-v7a.*\\.apk$"}}
+  ]
+}
