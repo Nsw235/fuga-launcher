@@ -70,7 +70,7 @@ if m:
 else: print('bouton installer introuvable')"
 for i in $(seq 20); do adb shell pm path ch.protonvpn.android > /dev/null 2>&1 && break; sleep 2; done; sleep 4; shot apps-5-installe
 adb shell pm path ch.protonvpn.android || echo "::warning::Proton VPN non installé pendant le test"
-key DPAD_CENTER; shot apps-6-actions
+key DPAD_CENTER; key DPAD_CENTER; shot apps-6-actions
 key BACK; for i in 1 2 3 4 5 6; do key DPAD_UP; done; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_DOWN; shot apps-7-jeux
 key DPAD_UP; key DPAD_UP; key DPAD_CENTER; sleep 1; adb shell input text "tor"; sleep 2; shot apps-8-recherche
 # Sans aucune action : l'aide télécommande doit apparaître seule, puis retour à la langue ; on choisit l'anglais.
