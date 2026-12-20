@@ -38,7 +38,7 @@ class MenuService : AccessibilityService() {
     private val windows get() = getSystemService(WindowManager::class.java)
     private var menu: View? = null
 
-    override fun onServiceConnected() { running = true }
+    override fun onServiceConnected() { running = true; android.util.Log.i("FUGA", "Menu prêt") }
     override fun onUnbind(intent: Intent?): Boolean { running = false; hide(); return super.onUnbind(intent) }
     override fun onDestroy() { running = false; hide(); super.onDestroy() }
     override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit

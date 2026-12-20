@@ -225,7 +225,7 @@
     <string name="f_text">Text</string>
     <string name="f_app">Android app</string>
     <string name="f_other">File</string>
-    <string name="f_hint">OK: open     Long press: copy or delete</string>
+    <string name="f_hint">OK: open · Long press: copy or delete</string>
     <string name="f_empty">This folder is empty.</string>
     <string name="f_loading">Reading the folder…</string>
     <string name="f_noapp">No app on this stick can open this type of file.</string>
@@ -252,6 +252,7 @@
     <string name="s_clean">Quick cleanup</string>
     <string name="s_note">Clears caches and installation files. Your documents and messages are not touched.</string>
     <string name="s_done">Cleanup finished: %1$s freed.</string>
+    <string name="s_nothing">Everything was already clean.</string>
     <string name="s_details">Show details</string>
     <string name="s_details_text">To measure each app, turn on FUGA under usage access, then go Back.</string>
     <string name="s_low">Almost out of space</string>

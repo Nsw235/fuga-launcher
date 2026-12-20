@@ -228,7 +228,7 @@
     <string name="f_text">Texte</string>
     <string name="f_app">Appli Android</string>
     <string name="f_other">Fichier</string>
-    <string name="f_hint">OK : ouvrir     Appui long : copier ou supprimer</string>
+    <string name="f_hint">OK : ouvrir · Appui long : copier ou supprimer</string>
     <string name="f_empty">Ce dossier est vide.</string>
     <string name="f_loading">Lecture du dossier…</string>
     <string name="f_noapp">Aucune appli de la clé ne sait lire ce type de fichier.</string>
@@ -255,6 +255,7 @@
     <string name="s_clean">Nettoyage rapide</string>
     <string name="s_note">Vide les caches et les fichiers d\'installation. Vos documents et vos messages ne sont pas touchés.</string>
     <string name="s_done">Nettoyage terminé : %1$s libérés.</string>
+    <string name="s_nothing">Tout était déjà propre.</string>
     <string name="s_details">Voir le détail</string>
     <string name="s_details_text">Pour mesurer chaque appli, activez FUGA dans l\'accès aux statistiques d\'utilisation, puis faites Retour.</string>
     <string name="s_low">Presque plus de place</string>

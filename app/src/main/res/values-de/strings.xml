@@ -225,7 +225,7 @@
     <string name="f_text">Text</string>
     <string name="f_app">Android-App</string>
     <string name="f_other">Datei</string>
-    <string name="f_hint">OK: öffnen     Lange drücken: kopieren oder löschen</string>
+    <string name="f_hint">OK: öffnen · Lange drücken: kopieren oder löschen</string>
     <string name="f_empty">Dieser Ordner ist leer.</string>
     <string name="f_loading">Ordner wird gelesen…</string>
     <string name="f_noapp">Keine App auf diesem Stick kann diesen Dateityp öffnen.</string>
@@ -252,6 +252,7 @@
     <string name="s_clean">Schnell aufräumen</string>
     <string name="s_note">Leert Caches und Installationsdateien. Ihre Dokumente und Nachrichten bleiben unberührt.</string>
     <string name="s_done">Aufgeräumt: %1$s freigegeben.</string>
+    <string name="s_nothing">Es war schon alles aufgeräumt.</string>
     <string name="s_details">Details anzeigen</string>
     <string name="s_details_text">Um jede App zu messen, aktivieren Sie FUGA beim Zugriff auf Nutzungsdaten und gehen Sie zurück.</string>
     <string name="s_low">Speicher fast voll</string>

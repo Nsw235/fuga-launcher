@@ -225,7 +225,7 @@
     <string name="f_text">Testo</string>
     <string name="f_app">App Android</string>
     <string name="f_other">File</string>
-    <string name="f_hint">OK: apri     Pressione lunga: copia o elimina</string>
+    <string name="f_hint">OK: apri · Pressione lunga: copia o elimina</string>
     <string name="f_empty">Questa cartella è vuota.</string>
     <string name="f_loading">Lettura della cartella…</string>
     <string name="f_noapp">Nessuna app della chiavetta può aprire questo tipo di file.</string>
@@ -252,6 +252,7 @@
     <string name="s_clean">Pulizia rapida</string>
     <string name="s_note">Svuota le cache e i file di installazione. Documenti e messaggi non vengono toccati.</string>
     <string name="s_done">Pulizia completata: %1$s liberati.</string>
+    <string name="s_nothing">Era già tutto pulito.</string>
     <string name="s_details">Mostra i dettagli</string>
     <string name="s_details_text">Per misurare ogni app, attivi FUGA nell’accesso ai dati di utilizzo e torni indietro.</string>
     <string name="s_low">Spazio quasi esaurito</string>

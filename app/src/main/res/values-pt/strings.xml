@@ -225,7 +225,7 @@
     <string name="f_text">Texto</string>
     <string name="f_app">App Android</string>
     <string name="f_other">Ficheiro</string>
-    <string name="f_hint">OK: abrir     Premir longamente: copiar ou eliminar</string>
+    <string name="f_hint">OK: abrir · Premir longamente: copiar ou eliminar</string>
     <string name="f_empty">Esta pasta está vazia.</string>
     <string name="f_loading">A ler a pasta…</string>
     <string name="f_noapp">Nenhuma app do dispositivo abre este tipo de ficheiro.</string>
@@ -252,6 +252,7 @@
     <string name="s_clean">Limpeza rápida</string>
     <string name="s_note">Limpa as caches e os ficheiros de instalação. Não toca nos documentos nem nas mensagens.</string>
     <string name="s_done">Limpeza concluída: %1$s libertados.</string>
+    <string name="s_nothing">Já estava tudo limpo.</string>
     <string name="s_details">Ver o detalhe</string>
     <string name="s_details_text">Para medir cada app, ative o FUGA no acesso a dados de utilização e volte atrás.</string>
     <string name="s_low">Quase sem espaço</string>

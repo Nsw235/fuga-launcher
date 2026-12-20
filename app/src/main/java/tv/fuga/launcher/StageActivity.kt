@@ -311,6 +311,7 @@ abstract class StageActivity : Activity() {
         val views = buttons.mapIndexed { i, (label, run) ->
             focusable(TextView(this).styled(34f, regular, Gravity.CENTER_HORIZONTAL), buttonBackground()).apply {
                 this.text = label
+                setPadding(px(16f), 0, px(16f), 0)
                 fit()
                 setOnClickListener { closeOverlay(); run() }
                 box.place(this, 50f + i * 270, 350f, 250f, 92f)

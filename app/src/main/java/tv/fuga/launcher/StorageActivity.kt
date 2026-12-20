@@ -139,7 +139,8 @@ class StorageActivity : StageActivity() {
     }
 
     private fun finished() {
-        note = getString(R.string.s_done, Storage.size(this, Storage.free() - before))
+        val freed = Storage.free() - before
+        note = if (freed < 1_000_000) getString(R.string.s_nothing) else getString(R.string.s_done, Storage.size(this, freed))
         build()
         measure()
     }

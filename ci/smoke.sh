@@ -22,6 +22,40 @@ key DPAD_CENTER; shot setup-5b-vpn-absent
 key DPAD_DOWN; key DPAD_CENTER; shot setup-6-pret
 sleep 5
 shot 1-accueil
+# Menu FUGA : proposition quand il est éteint, puis service réel par-dessus une autre appli
+key F12; shot menu-1-proposer; key BACK
+adb shell settings put secure enabled_accessibility_services tv.fuga.launcher/tv.fuga.launcher.MenuService
+adb shell settings put secure accessibility_enabled 1; sleep 5
+# Clavier virtuel branché à Android : ses touches suivent le même chemin que celles de HID HOP.
+# « adb input » ne convient pas, il contourne les services d'accessibilité.
+cat > clavier.py <<'P'
+import json,subprocess,sys
+codes=[1,28,59,88,102,103,105,106,108,139,158]
+c=[{"id":1,"command":"register","name":"Clavier test","vid":6421,"pid":21248,"bus":"usb","configuration":[{"type":100,"data":[1]},{"type":101,"data":codes}]},{"id":1,"command":"delay","duration":2500}]
+for k in sys.argv[1:]:
+    for v in (1,0): c+=[{"id":1,"command":"inject","events":[1,int(k),v,0,0,0]},{"id":1,"command":"delay","duration":80}]
+    c.append({"id":1,"command":"delay","duration":1200})
+r=subprocess.run(["adb","shell","uinput","-"],input="\n".join(map(json.dumps,c)),text=True,capture_output=True,timeout=60)
+if r.returncode or r.stderr: print("uinput :",r.returncode,r.stdout[-300:],r.stderr[-300:])
+P
+opened() { adb shell dumpsys window windows | grep -q "Menu FUGA"; }
+adb shell am start -W -a android.settings.SETTINGS; sleep 3
+python3 clavier.py 88; shot menu-2-ouvert
+if opened; then echo "::notice::F12 ouvre le menu par-dessus les réglages Android"
+else
+  echo "::warning::menu absent ; services : $(adb shell dumpsys accessibility | grep -i 'fuga' | head -6 | tr '\r\n' '  ' | cut -c1-600)"
+  echo "::warning::journal : $(adb logcat -d -s FUGA AndroidRuntime AccessibilityManagerService | tail -8 | tr '\r\n' '  ' | cut -c1-900)"
+fi
+key DPAD_DOWN; key DPAD_DOWN; shot menu-3-vpn
+python3 clavier.py 88; shot menu-4-referme; opened && echo "::warning::F12 ne referme pas le menu" || true
+python3 clavier.py 139; opened && echo "::notice::la touche Menu marche aussi" || echo "::warning::touche Menu sans effet"
+key DPAD_CENTER; sleep 2; shot menu-5-accueil
+adb shell am start -W -a android.settings.SETTINGS; sleep 2
+python3 clavier.py 88; key BACK; opened && echo "::warning::Retour ne ferme pas le menu" || true
+python3 clavier.py 88; key DPAD_DOWN; key DPAD_CENTER; sleep 2; shot menu-6-retour
+python3 clavier.py 88; key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; sleep 2; shot menu-7-ferme
+adb shell settings delete secure enabled_accessibility_services; adb shell settings put secure accessibility_enabled 0
+adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
 # Jeux
 key DPAD_CENTER; sleep 2; shot jeux-1-liste
 key DPAD_UP
@@ -130,20 +164,6 @@ if m:
     a,b,c,d=map(int,m.groups());subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)])
 else: print('::warning::confirmation du nettoyage introuvable')"
 sleep 4; shot sto-4-nettoye
-# Menu FUGA : proposition quand il est éteint, puis service réel par-dessus une autre appli
-adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
-key F12; shot menu-1-proposer; key BACK
-adb shell settings put secure enabled_accessibility_services tv.fuga.launcher/tv.fuga.launcher.MenuService
-adb shell settings put secure accessibility_enabled 1; sleep 4
-adb shell am start -W -a android.settings.SETTINGS; sleep 3
-# L'émulateur envoie ici de vraies touches de clavier, comme HID HOP.
-hard() { adb emu event send EV_KEY:$1:1 EV_SYN:0:0 || true; adb emu event send EV_KEY:$1:0 EV_SYN:0:0 || true; sleep 2; }
-hard KEY_F12; shot menu-2-ouvert
-adb shell dumpsys window windows | grep -q "Menu FUGA" || { echo "::warning::F12 n'ouvre pas le menu"; hard KEY_MENU; }
-adb shell dumpsys window windows | grep -q "Menu FUGA" && echo "::notice::Menu FUGA ouvert par-dessus les réglages Android" || echo "::warning::Menu FUGA absent"
-key DPAD_DOWN; key DPAD_DOWN; shot menu-3-vpn
-hard KEY_F12; shot menu-4-referme
-hard KEY_F12; key DPAD_CENTER; sleep 2; shot menu-5-accueil
 # Braqueurs : chargement puis site officiel
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 1
 key DPAD_UP; key DPAD_UP; key DPAD_UP; key DPAD_DOWN; key DPAD_LEFT; key DPAD_LEFT; key DPAD_LEFT; key DPAD_RIGHT; key DPAD_CENTER; sleep 1
