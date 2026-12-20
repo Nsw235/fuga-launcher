@@ -81,7 +81,8 @@ if m:
     a,b,c,d=map(int,m.groups());subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)])
 else: print('bouton installer introuvable')"
 for i in $(seq 20); do adb shell pm path ch.protonvpn.android > /dev/null 2>&1 && break; sleep 2; done; sleep 4; shot apps-5-installe
-adb shell pm path ch.protonvpn.android || echo "::warning::Proton VPN non installé pendant le test"
+adb shell pm path ch.protonvpn.android || echo "::warning::Proton VPN non installé : $(adb logcat -d -s FUGA | tail -4 | tr '\n' ' ' | cut -c1-500)"
+adb logcat -d -s FUGA | grep -q "API GitHub" && echo "::notice::Secours GitHub utilisé : $(adb logcat -d -s FUGA | grep "API GitHub" | head -1 | cut -c1-200)" || true
 key DPAD_CENTER; key DPAD_CENTER; shot apps-6-actions
 key BACK; for i in 1 2 3 4 5 6 7; do key DPAD_UP; done; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_DOWN; shot apps-7-jeux
 key DPAD_UP; key DPAD_UP; key DPAD_CENTER; sleep 1; adb shell input text "tor"; sleep 2; shot apps-8-recherche

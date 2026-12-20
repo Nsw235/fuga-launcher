@@ -36,6 +36,17 @@ def resolve(s, abi):
         return urljoin(s["url"], max(hits, key=lambda x: [int(n) for n in re.findall(r"\d+", x)]))
 
 
+def github_page(s, abi):
+    """Chemin de secours de Catalogue.kt, sans l'API."""
+    repo = s["url"].split("/repos/")[1].split("/releases")[0]
+    tag = get(f"https://github.com/{repo}/releases/latest").url.split("/releases/tag/")[1]
+    page = get(f"https://github.com/{repo}/releases/expanded_assets/{tag}").read().decode("utf8", "replace").replace("&amp;", "&")
+    for u in re.findall(rf'/{repo}/releases/download/[^"]+', page):
+        if re.search(s.get(abi) or s.get("any"), urllib.request.unquote(u.split("/")[-1])):
+            return "https://github.com" + u
+    raise Exception("rien dans " + tag)
+
+
 bad = 0
 only = sys.argv[1]
 apps = json.load(open(ROOT + "/app/src/main/assets/catalogue.json"))["apps"]
@@ -61,6 +72,12 @@ for app in apps:
     for abi in ("arm64-v8a", "armeabi-v7a"):
         try:
             u = resolve(app["source"], abi)
+            if app["source"]["type"] == "github":
+                try:
+                    v = github_page(app["source"], abi)
+                    out.append("secours " + ("identique" if v == u else v))
+                except Exception as e:
+                    out.append(f"secours absent ({e})")
             with get(u) as r, open("/tmp/a.apk", "wb") as f:
                 while b := r.read(1 << 20):
                     f.write(b)

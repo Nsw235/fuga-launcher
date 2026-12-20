@@ -9,6 +9,7 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -66,6 +67,7 @@ object Installer {
             } catch (_: Stopped) {
                 set(app, null)
             } catch (e: Exception) {
+                Log.w("FUGA", "Installation de ${app.id} impossible : $e", e)
                 val r = e as? Refused ?: Refused(if (e is IOException) Problem.NETWORK else Problem.SYSTEM)
                 fail(app, r.problem, r.megabytes)
             } finally {
@@ -83,9 +85,10 @@ object Installer {
         fun live() { if (app.id in stopped) throw Stopped() }
         live()
         set(app, State(Phase.DOWNLOADING, 0))
-        val url = try { app.resolve() } catch (e: IOException) { throw e } catch (_: Exception) { throw Refused(Problem.NETWORK) }
+        val url = try { app.resolve() } catch (e: IOException) { throw e } catch (e: Exception) { Log.w("FUGA", "Source de ${app.id}", e); throw Refused(Problem.NETWORK) }
         val h = CatalogueApp.connect(url)
         try {
+            if (h.responseCode != 200) Log.w("FUGA", "${app.id} : réponse ${h.responseCode}")
             if (h.responseCode != 200) throw Refused(Problem.NETWORK)
             val size = h.contentLengthLong
             // Il faut la place du fichier, de sa copie pour Android et de l'appli installée.

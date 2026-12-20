@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -86,16 +87,31 @@ class CatalogueApp(j: JSONObject) {
         return when (s.getString("type")) {
             "direct" -> want
             "json" -> JSONObject(read(want)).getString(s.getString("field"))
-            "github" -> {
-                val releases = JSONArray(read(s.getString("url")))
-                val re = Regex(want)
-                (0 until releases.length()).map(releases::getJSONObject)
-                    .filter { !it.optBoolean("prerelease") && !it.optBoolean("draft") }
-                    .flatMap { r -> r.getJSONArray("assets").let { a -> (0 until a.length()).map(a::getJSONObject) } }
-                    .first { re.containsMatchIn(it.getString("name")) }.getString("browser_download_url")
+            "github" -> try { githubApi(s.getString("url"), Regex(want)) } catch (e: Exception) {
+                // L'API limite le nombre de demandes par adresse Internet : la page publique prend le relais.
+                Log.w("FUGA", "API GitHub indisponible pour $id : $e")
+                githubPage(s.getString("url"), Regex(want))
             }
             else -> URL(URL(s.getString("url")), Links.newest(Links.plain(read(s.getString("url"))), want)!!).toString()
         }
+    }
+
+    private fun githubApi(url: String, name: Regex): String {
+        val releases = JSONArray(read(url))
+        return (0 until releases.length()).map(releases::getJSONObject)
+            .filter { !it.optBoolean("prerelease") && !it.optBoolean("draft") }
+            .flatMap { r -> r.getJSONArray("assets").let { a -> (0 until a.length()).map(a::getJSONObject) } }
+            .first { name.containsMatchIn(it.getString("name")) }.getString("browser_download_url")
+    }
+
+    private fun githubPage(api: String, name: Regex): String {
+        val repo = api.substringAfter("/repos/").substringBefore("/releases")
+        val latest = connect("https://github.com/$repo/releases/latest")
+        val tag = try { latest.inputStream.close(); latest.url.path.substringAfter("/releases/tag/", "") } finally { latest.disconnect() }
+        check(tag.isNotEmpty())
+        val page = Links.plain(read("https://github.com/$repo/releases/expanded_assets/$tag"))
+        return Regex("/$repo/releases/download/[^\"]+").findAll(page).map { it.value }
+            .first { name.containsMatchIn(Uri.decode(it.substringAfterLast('/'))) }.let { "https://github.com$it" }
     }
 
     private fun read(url: String) = connect(url).run { try { inputStream.bufferedReader().readText() } finally { disconnect() } }
