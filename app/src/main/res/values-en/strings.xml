@@ -158,4 +158,13 @@
     <string name="d_osm">Club management</string>
     <string name="d_strategy">Strategy</string>
     <string name="d_lichess">Chess</string>
+    <!-- PlayStation -->
+    <string name="ps_title">Play your PlayStation</string>
+    <string name="ps_steps">1. On the console, turn on Remote Play.\n2. Leave the console on or in rest mode.\n3. Pair the controller with the stick over Bluetooth.\n4. Sign in to your PSN account in the Sony app.</string>
+    <string name="ps_private">Your PSN password stays in the Sony app: FUGA never sees it.</string>
+    <string name="ps_play">Play</string>
+    <string name="ps_pad">Pair the controller</string>
+    <string name="ps_missing">The Sony app is missing</string>
+    <string name="ps_missing_text">PS Remote Play is installed from the Play Store, which this stick lacks.</string>
+    <string name="d_playstation">Play your PS4 or PS5 remotely</string>
 </resources>

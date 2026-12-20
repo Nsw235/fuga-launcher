@@ -38,9 +38,12 @@ def resolve(s, abi):
 
 bad = 0
 only = sys.argv[1]
-for app in json.load(open(ROOT + "/app/src/main/assets/catalogue.json"))["apps"]:
+apps = json.load(open(ROOT + "/app/src/main/assets/catalogue.json"))["apps"]
+if only == "candidats":
+    apps = [{"packages": p} for p in json.load(open(ROOT + "/tools/catalogue/candidats.json")).values()]
+for app in apps:
     out = []
-    if only == "play":
+    if only in ("play", "candidats"):
         for p in app["packages"]:
             try:
                 t = re.search("<title[^>]*>(.*?)</title>", get(f"https://play.google.com/store/apps/details?id={p}&hl=fr").read().decode("utf8", "replace"))

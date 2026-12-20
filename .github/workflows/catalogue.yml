@@ -17,6 +17,7 @@ jobs:
       - name: Fiches Play Store
         run: |
           python3 tools/catalogue/check.py play > play.txt
+          echo "::notice::$(python3 tools/catalogue/check.py candidats | tr '\n' '~')"
           echo "::notice::$(head -8 play.txt | tr '\n' '~')"
           echo "::notice::$(tail -n +9 play.txt | tr '\n' '~')"
       - name: Fichiers des éditeurs

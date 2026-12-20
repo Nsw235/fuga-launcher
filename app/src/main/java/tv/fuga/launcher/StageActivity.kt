@@ -143,7 +143,7 @@ abstract class StageActivity : Activity() {
     /** Rend la sélection à l'écran quand un panneau se ferme. */
     protected open fun restoreFocus() = Unit
 
-    protected fun panel(height: Float): FrameLayout {
+    protected fun panel(height: Float, width: Float = 900f, logo: Boolean = true): FrameLayout {
         closeOverlay()
         stage.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
         val shade = FrameLayout(this).apply {
@@ -159,9 +159,11 @@ abstract class StageActivity : Activity() {
                 setStroke(px(2f), 0xFF38393C.toInt())
             }
         }
-        box.place(image(R.drawable.logo_word), 50f, 55f, 149f, 42f)
-        box.place(image(R.drawable.logo_crown), 212f, 43f, 66f, 54.6f)
-        shade.addView(box, FrameLayout.LayoutParams(px(900f), px(height), Gravity.CENTER))
+        if (logo) {
+            box.place(image(R.drawable.logo_word), 50f, 55f, 149f, 42f)
+            box.place(image(R.drawable.logo_crown), 212f, 43f, 66f, 54.6f)
+        }
+        shade.addView(box, FrameLayout.LayoutParams(px(width), px(height), Gravity.CENTER))
         root.addView(shade, FrameLayout.LayoutParams(-1, -1))
         overlay = shade
         return box

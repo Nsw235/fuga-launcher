@@ -24,7 +24,10 @@ shot 1-accueil
 # Jeux
 key DPAD_CENTER; sleep 2; shot jeux-1-liste
 key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot jeux-2-braqueurs
-key BACK; key DPAD_LEFT; key DPAD_LEFT; key DPAD_UP; key DPAD_RIGHT; key DPAD_CENTER; shot jeux-3-casino
+key BACK; key DPAD_LEFT; key DPAD_LEFT; key DPAD_UP
+for i in 1 2 3 4 5 6; do key DPAD_RIGHT; done; key DPAD_CENTER; key DPAD_DOWN; shot ps-1-tuile
+key DPAD_CENTER; shot ps-2-etapes; key DPAD_CENTER; shot ps-3-sans-play-store
+key BACK; key DPAD_UP; for i in 1 2 3 4 5; do key DPAD_LEFT; done; key DPAD_CENTER; shot jeux-3-casino
 key DPAD_LEFT; key DPAD_CENTER; key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot jeux-4-roulette
 key DPAD_CENTER; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_CENTER; shot jeux-5-mises
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_DOWN; key DPAD_RIGHT; key DPAD_RIGHT; shot jeux-6-avant-lancer

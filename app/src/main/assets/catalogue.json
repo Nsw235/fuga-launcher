@@ -25,6 +25,7 @@
     {"id": "kiwix", "name": "Kiwix", "cat": "files", "packages": ["org.kiwix.kiwixmobile", "org.kiwix.kiwixmobile.standalone"],
      "certs": ["6dfbfc62e16587a78aa2d9585ae9bb7f6973c2bf84034b7b90101a401409f5aa"],
      "source": {"type": "index", "url": "https://download.kiwix.org/release/kiwix-android/", "any": "kiwix-[0-9.]+\\.apk"}},
+    {"id": "playstation", "name": "PS Remote Play", "cat": "games", "packages": ["com.playstation.remoteplay"]},
     {"id": "mpg", "name": "MPG Football", "cat": "games", "packages": ["com.monpetitgazon.monpetitgazonapp"]},
     {"id": "osm", "name": "Online Soccer Manager", "cat": "games", "packages": ["com.gamebasics.osm"]},
     {"id": "foe", "name": "Forge of Empires", "cat": "games", "packages": ["com.innogames.foeandroid"]},

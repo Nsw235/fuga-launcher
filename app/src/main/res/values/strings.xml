@@ -176,4 +176,13 @@
     <string name="d_osm">Gestion de club</string>
     <string name="d_strategy">Stratégie</string>
     <string name="d_lichess">Échecs</string>
+    <!-- PlayStation -->
+    <string name="ps_title">Jouer à votre PlayStation</string>
+    <string name="ps_steps">1. Sur la console, activez la lecture à distance.\n2. Laissez la console allumée ou en mode repos.\n3. Associez la manette à la clé en Bluetooth.\n4. Connectez-vous à votre compte PSN dans l\'appli de Sony.</string>
+    <string name="ps_private">Votre mot de passe PSN reste dans l\'appli de Sony : FUGA ne le voit jamais.</string>
+    <string name="ps_play">Jouer</string>
+    <string name="ps_pad">Associer la manette</string>
+    <string name="ps_missing">L\'appli de Sony manque</string>
+    <string name="ps_missing_text">PS Remote Play s\'installe depuis le Play Store, absent de cette clé.</string>
+    <string name="d_playstation">Jouer à sa PS4 ou PS5 à distance</string>
 </resources>

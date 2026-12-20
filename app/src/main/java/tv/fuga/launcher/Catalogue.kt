@@ -44,6 +44,7 @@ class CatalogueApp(j: JSONObject) {
         "kiwix" -> R.string.d_kiwix
         "mpg" -> R.string.d_mpg
         "osm" -> R.string.d_osm
+        "playstation" -> R.string.d_playstation
         "lichess" -> R.string.d_lichess
         else -> R.string.d_strategy
     }

@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.net.Uri
+import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -13,7 +14,7 @@ import android.widget.TextView
 
 /** Catalogue de jeux, filtré par catégorie. */
 class GamesActivity : StageActivity() {
-    private enum class Cat { CASINO, MAFIA, FOOTBALL, STRATEGY, BOARD }
+    private enum class Cat { CASINO, MAFIA, FOOTBALL, STRATEGY, BOARD, MORE }
 
     /**
      * Un jeu : écran FUGA, appli installée, ou site officiel.
@@ -23,6 +24,8 @@ class GamesActivity : StageActivity() {
         val name: String, val cat: Cat, val art: Int, val x: Float, val y: Float, val w: Float,
         val screen: Class<*>? = null, val site: String? = null,
         val packages: List<String> = emptyList(), val publisher: String? = null,
+        /** Dessin simple centré, au lieu d'une image pleine largeur. */
+        val icon: Boolean = false,
     )
 
     private val games = listOf(
@@ -44,6 +47,7 @@ class GamesActivity : StageActivity() {
         Game("Replay Poker", Cat.CASINO, R.drawable.game_9, 1302f, 605f, 308f, site = "https://www.replaypoker.com"),
         Game("Lichess", Cat.BOARD, R.drawable.game_10, 1636f, 605f, 239f,
             site = "https://lichess.org", packages = listOf("org.lichess.mobileV2", "org.lichess.mobileapp")),
+        Game("PlayStation", Cat.MORE, R.drawable.ic_games, 45f, 235f, 420f, icon = true),
     )
 
     private val tabs = mutableListOf<TextView>()
@@ -83,13 +87,14 @@ class GamesActivity : StageActivity() {
                     addState(intArrayOf(android.R.attr.state_focused), border(4f, Color.WHITE))
                     addState(intArrayOf(), border(2f, 0xFF2C2E32.toInt()))
                 }
-                setOnClickListener { last = it; open(g) }
+                setOnClickListener { last = it; if (g.cat == Cat.MORE) playStation() else open(g) }
             }
-            card.place(ImageView(this).apply {
+            if (g.icon) card.place(image(g.art), g.w / 2 - 80f, 45f, 160f, 152f)
+            else card.place(ImageView(this).apply {
                 setImageResource(g.art)
                 scaleType = ImageView.ScaleType.CENTER_CROP
             }, 0f, 0f, g.w, 265f)
-            card.place(View(this).apply {
+            if (!g.icon) card.place(View(this).apply {
                 background = GradientDrawable(
                     GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x0008090A, 0xFF08090A.toInt())
                 )
@@ -122,7 +127,7 @@ class GamesActivity : StageActivity() {
         addState(intArrayOf(), shape(Color.TRANSPARENT, Color.TRANSPARENT))
     }
 
-    /** « Tous » et « Plus » montrent tout ; une catégorie range ses jeux sur la première ligne. */
+    /** « Tous » montre les 11 jeux de l'accueil ; un onglet range ses jeux sur la première ligne. */
     private fun filter() {
         tabs.forEachIndexed { i, t ->
             t.isSelected = i == tab
@@ -131,7 +136,7 @@ class GamesActivity : StageActivity() {
         val cat = Cat.entries.getOrNull(tab - 1)
         var x = 45f
         games.forEachIndexed { i, g ->
-            val shown = cat == null || g.cat == cat
+            val shown = if (cat == null) g.cat != Cat.MORE else g.cat == cat
             cards[i].visibility = if (shown) View.VISIBLE else View.GONE
             if (!shown) return@forEachIndexed
             cards[i].layoutParams = (cards[i].layoutParams as FrameLayout.LayoutParams).apply {
@@ -139,6 +144,53 @@ class GamesActivity : StageActivity() {
                 topMargin = px(if (cat == null) g.y else 235f)
             }
             x += g.w + 24f
+        }
+    }
+
+    // --- PlayStation ---
+
+    private val remotePlay = ExternalApp("PS Remote Play", 0, "com.playstation.remoteplay")
+
+    /** Rappel des étapes, puis l'appli officielle de Sony. FUGA ne voit jamais le compte PSN. */
+    private fun playStation() {
+        val box = panel(700f, 1100f, logo = false)
+        box.place(TextView(this).styled(48f, medium).apply { setText(R.string.ps_title); maxLines = 1 }, 60f, 45f, 980f, 70f)
+        box.place(TextView(this).styled(34f, regular).apply {
+            setText(R.string.ps_steps); maxLines = 8; setLineSpacing(0f, 1.45f); setTextColor(SOFT)
+        }, 60f, 130f, 980f, 270f)
+        box.place(TextView(this).styled(27f, regular).apply { setText(R.string.ps_private); setTextColor(0xFF8F9196.toInt()) }, 60f, 420f, 980f, 90f)
+        fun action(label: Int, x: Float, w: Float, run: () -> Unit) =
+            focusable(TextView(this).styled(36f, regular, Gravity.CENTER_HORIZONTAL), buttonBackground()).also { b ->
+                b.setText(label)
+                b.maxLines = 1
+                b.setOnClickListener { closeOverlay(); run() }
+                box.place(b, x, 550f, w, 92f)
+            }
+        val all = listOf(
+            action(R.string.ps_play, 60f, 300f, ::launchRemotePlay),
+            action(R.string.ps_pad, 380f, 400f, ::pairController),
+            action(R.string.close, 800f, 240f) {}
+        )
+        all.forEachIndexed { i, v ->
+            v.nextFocusUpId = v.id
+            v.nextFocusDownId = v.id
+            v.nextFocusLeftId = all[(i - 1).coerceAtLeast(0)].id
+            v.nextFocusRightId = all[(i + 1).coerceAtMost(all.lastIndex)].id
+        }
+        all.first().requestFocus()
+    }
+
+    private fun launchRemotePlay() {
+        val store = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.playstation.remoteplay")).setPackage("com.android.vending")
+        for (i in listOfNotNull(remotePlay.intent(this), store)) {
+            try { startActivity(i); return } catch (_: Exception) { }
+        }
+        message(getString(R.string.ps_missing), getString(R.string.ps_missing_text))
+    }
+
+    private fun pairController() {
+        for (a in listOf(Settings.ACTION_BLUETOOTH_SETTINGS, Settings.ACTION_SETTINGS)) {
+            try { startActivity(Intent(a)); return } catch (_: Exception) { }
         }
     }
 
