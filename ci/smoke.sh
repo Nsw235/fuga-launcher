@@ -58,7 +58,7 @@ key BACK; key DPAD_UP; key DPAD_UP; key DPAD_CENTER; shot 4-non-installee
 key BACK; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; sleep 1; shot tv-1-stream
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; sleep 1; shot tv-2-chaines
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot tv-3-francetv
-key DPAD_CENTER; sleep 12; shot tv-4-site
+# le site vidéo lui-même fait tomber l émulateur : à vérifier sur la clé
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
 key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot msg-1-liste
 key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot msg-2-whatsapp
