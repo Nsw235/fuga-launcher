@@ -77,6 +77,10 @@ class GamesActivity : StageActivity() {
             stage.place(t, x, 72f, w, 84f)
             tabs += t
         }
+        tabs.forEachIndexed { i, t ->
+            t.nextFocusLeftId = tabs[(i - 1).coerceAtLeast(0)].id
+            t.nextFocusRightId = tabs[(i + 1).coerceAtMost(tabs.lastIndex)].id
+        }
         games.forEach { g ->
             val card = focusable(FrameLayout(this), GradientDrawable().apply {
                 setColor(0xFF08090A.toInt()); cornerRadius = 12 * k

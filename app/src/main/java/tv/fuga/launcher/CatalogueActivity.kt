@@ -32,6 +32,7 @@ class CatalogueActivity : StageActivity() {
     private var tab = 0
     private var searching = false
     private var query = ""
+    private var asked: CatalogueApp? = null
     private var waitingPermission: CatalogueApp? = null
     private var list: ListView? = null
     private var more: TextView? = null
@@ -43,6 +44,10 @@ class CatalogueActivity : StageActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         tab = savedInstanceState?.getInt("tab") ?: 0
+        // Ouvert depuis une autre tuile pour installer une appli précise.
+        if (savedInstanceState == null) asked = intent.getStringExtra("install")?.let { id -> all.firstOrNull { it.id == id } }?.also { a ->
+            tab = cats.indexOfFirst { it.first == (if (a.cat == "tv") "stream" else a.cat) }.coerceAtLeast(0)
+        }
     }
 
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putInt("tab", tab) }
@@ -78,6 +83,11 @@ class CatalogueActivity : StageActivity() {
         if (searching) buildSearch() else buildTabs()
         refresh()
         if (!searching) list?.requestFocus()
+        asked?.let { a ->
+            asked = null
+            list?.setSelection(shown.indexOf(a).coerceAtLeast(0))
+            if (installed[a.id] == null && Installer.state(a) == null) install(a)
+        }
     }
 
     // --- Écran par onglets ---
@@ -201,8 +211,8 @@ class CatalogueActivity : StageActivity() {
         val q = LawQuery.fold(query.trim())
         shown = when {
             searching -> all.filter { q in LawQuery.fold(it.name + " " + getString(it.description)) }
-            tab == 0 -> all.filter { it.cat != "games" }
-            else -> all.filter { it.cat == cats[tab].first }
+            tab == 0 -> all.filter { it.cat != "games" && it.cat != "tv" }
+            else -> all.filter { it.cat == cats[tab].first || (it.cat == "tv" && cats[tab].first == "stream") }
         }
         field?.apply {
             text = if (query.isEmpty()) getString(R.string.cat_hint) else "$query|"

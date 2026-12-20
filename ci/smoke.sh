@@ -54,13 +54,22 @@ adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
 key DPAD_LEFT; key DPAD_LEFT
 # Panneaux de l'accueil
 key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; shot 2-bientot
-key BACK; key DPAD_UP; key DPAD_UP; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; shot 3-stream
-key DPAD_DOWN; key DPAD_CENTER; shot 4-non-installee
-key BACK; key DPAD_DOWN; key DPAD_DOWN; shot 5-settings
+key BACK; key DPAD_UP; key DPAD_UP; key DPAD_CENTER; shot 4-non-installee
+key BACK; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; sleep 1; shot tv-1-stream
+key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; sleep 1; shot tv-2-chaines
+key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot tv-3-francetv
+key DPAD_CENTER; sleep 12; shot tv-4-site
+adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
+key DPAD_DOWN; key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot msg-1-liste
+key DPAD_DOWN; key DPAD_DOWN; key DPAD_CENTER; shot msg-2-whatsapp
+key DPAD_CENTER; sleep 2; shot msg-3-installation; key BACK; key BACK
+key DPAD_DOWN; key DPAD_CENTER; shot msg-4-snapchat
+adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
+key DPAD_DOWN; shot 5-settings
 # Catalogue : vraie installation de Proton VPN depuis son éditeur (après les autres écrans)
 adb shell am start -W -n tv.fuga.launcher/.HomeActivity; sleep 2
 key DPAD_LEFT; key DPAD_CENTER; sleep 1; shot apps-1-liste
-for i in 1 2 3 4 5; do key DPAD_DOWN; done; key DPAD_CENTER; shot apps-2-autoriser
+for i in 1 2 3 4 5 6; do key DPAD_DOWN; done; key DPAD_CENTER; shot apps-2-autoriser
 key BACK; adb shell appops set tv.fuga.launcher REQUEST_INSTALL_PACKAGES allow
 key DPAD_CENTER; sleep 1; shot apps-3-telechargement
 for i in $(seq 40); do adb shell dumpsys activity activities | grep -qi "packageinstaller" && break; sleep 3; done; sleep 2; shot apps-4-confirmation
@@ -74,7 +83,7 @@ else: print('bouton installer introuvable')"
 for i in $(seq 20); do adb shell pm path ch.protonvpn.android > /dev/null 2>&1 && break; sleep 2; done; sleep 4; shot apps-5-installe
 adb shell pm path ch.protonvpn.android || echo "::warning::Proton VPN non installé pendant le test"
 key DPAD_CENTER; key DPAD_CENTER; shot apps-6-actions
-key BACK; for i in 1 2 3 4 5 6; do key DPAD_UP; done; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_DOWN; shot apps-7-jeux
+key BACK; for i in 1 2 3 4 5 6 7; do key DPAD_UP; done; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_RIGHT; key DPAD_CENTER; key DPAD_DOWN; shot apps-7-jeux
 key DPAD_UP; key DPAD_UP; key DPAD_CENTER; sleep 1; adb shell input text "tor"; sleep 2; shot apps-8-recherche
 # Sans aucune action : l'aide télécommande doit apparaître seule, puis retour à la langue ; on choisit l'anglais.
 adb shell pm clear tv.fuga.launcher

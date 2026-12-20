@@ -2,7 +2,6 @@ package tv.fuga.launcher
 
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
@@ -135,18 +134,20 @@ class HomeActivity : StageActivity() {
 
     private fun run(t: Tile) {
         when (val a = t.action) {
-            is Action.Open -> open(a.app)
-            is Action.Choose -> choose(a.apps)
+            is Action.Open -> open(a.app, a.id)
+            is Action.Choose -> start(ChoiceActivity.intent(this, a.group), getString(t.label))
             Action.Soon -> message(getString(R.string.soon_title), getString(R.string.soon_text, getString(t.label)))
             is Action.Screen -> start(Intent(this, a.activity), getString(t.label))
             Action.AndroidSettings -> start(Intent(Settings.ACTION_SETTINGS), getString(t.label))
         }
     }
 
-    private fun open(app: ExternalApp) {
+    private fun open(app: ExternalApp, id: String) {
         val i = app.intent(this)
         if (i == null) {
-            message(getString(R.string.missing_title, app.label), getString(R.string.missing_text))
+            dialog(getString(R.string.missing_title, app.label), getString(R.string.missing_install),
+                getString(R.string.app_install) to { ChoiceActivity.install(this, CatalogueApp.load(this).first { it.id == id }) },
+                getString(R.string.close) to {})
         } else {
             start(i, app.label)
         }
@@ -162,42 +163,6 @@ class HomeActivity : StageActivity() {
     }
 
     // --- Panneaux ---
-
-    private fun choose(apps: List<ExternalApp>) {
-        val box = panel(150f + apps.size * 190f + 30f)
-        val rows = apps.mapIndexed { i, app ->
-            val pkg = app.installedPackage(this)
-            val row = focusable(FrameLayout(this)).apply {
-                contentDescription = app.label
-                setOnClickListener { open(app) }
-            }
-            if (pkg != null) {
-                row.place(ImageView(this).apply {
-                    setImageDrawable(packageManager.getApplicationIcon(pkg))
-                }, 36f, 37f, 96f, 96f)
-            } else {
-                row.place(TextView(this).styled(48f, medium, Gravity.CENTER_HORIZONTAL).apply {
-                    text = app.label.take(1)
-                    background = GradientDrawable().apply { setColor(0xFF2B2D31.toInt()); cornerRadius = 20 * k }
-                }, 36f, 37f, 96f, 96f)
-            }
-            row.place(TextView(this).styled(42f, medium).apply { text = app.label }, 166f, 32f, 540f, 54f)
-            row.place(TextView(this).styled(30f, regular).apply {
-                setText(if (pkg != null) app.description else R.string.not_installed)
-                setTextColor(0xFFB3B3B3.toInt())
-            }, 166f, 88f, 540f, 44f)
-            row.place(TextView(this).styled(56f, regular, Gravity.CENTER_HORIZONTAL).apply { text = "›" }, 730f, 45f, 50f, 76f)
-            box.place(row, 50f, 140f + i * 190f, 800f, 170f)
-            row
-        }
-        rows.forEachIndexed { i, v ->
-            v.nextFocusLeftId = v.id
-            v.nextFocusRightId = v.id
-            v.nextFocusUpId = rows[(i - 1).coerceAtLeast(0)].id
-            v.nextFocusDownId = rows[(i + 1).coerceAtMost(rows.lastIndex)].id
-        }
-        rows.first().requestFocus()
-    }
 
     private companion object {
         val TILE_X = floatArrayOf(94f, 532f, 973f, 1412f)

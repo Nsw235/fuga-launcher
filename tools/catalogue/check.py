@@ -29,7 +29,7 @@ def resolve(s, abi):
                     return a["browser_download_url"]
         raise Exception("aucun fichier ; vus : " + ", ".join(a["name"] for r in json.load(get(s["url"]))[:3] for a in r["assets"] if a["name"].endswith(".apk"))[:400])
     if s["type"] == "index":
-        page = get(s["url"]).read().decode("utf8", "replace")
+        page = get(s["url"]).read().decode("utf8", "replace").replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&")
         hits = set(re.findall(want, page))
         if not hits:
             raise Exception("aucun lien ; vus : " + " ".join(sorted(set(re.findall(r'[^"\s<>]+\.apk', page)))[-6:])[:400])
@@ -39,17 +39,21 @@ def resolve(s, abi):
 bad = 0
 only = sys.argv[1]
 apps = json.load(open(ROOT + "/app/src/main/assets/catalogue.json"))["apps"]
-if only == "candidats":
-    apps = [{"packages": p} for p in json.load(open(ROOT + "/tools/catalogue/candidats.json")).values()]
 for app in apps:
     out = []
-    if only in ("play", "candidats"):
+    if only == "play":
         for p in app["packages"]:
             try:
                 t = re.search("<title[^>]*>(.*?)</title>", get(f"https://play.google.com/store/apps/details?id={p}&hl=fr").read().decode("utf8", "replace"))
                 out.append(f"{p} = {t and t[1]}")
             except Exception as e:
                 out.append(f"{p} : {e}")
+        if app.get("site"):
+            try:
+                r = get(app["site"])
+                out.append(f"SITE {r.status} {r.url}")
+            except Exception as e:
+                out.append(f"SITE {app['site']} : {e}")
         print(" ; ".join(out))
         continue
     if "source" not in app:

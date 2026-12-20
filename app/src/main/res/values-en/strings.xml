@@ -1,11 +1,5 @@
 <resources>
-    <string name="stremio_desc">Movies, series and live TV</string>
-    <string name="smarttube_desc">Ad-free YouTube</string>
-    <string name="telegram_desc">Fast, secure messages</string>
-    <string name="signal_desc">Encrypted communication</string>
-    <string name="not_installed">Not installed</string>
     <string name="missing_title">%1$s is not installed</string>
-    <string name="missing_text">Install the app on the stick, then try again.</string>
     <string name="soon_title">Coming soon</string>
     <string name="soon_text">%1$s is coming in a future version of FUGA.</string>
     <string name="open_failed">Couldn\'t open %1$s.</string>
@@ -167,4 +161,23 @@
     <string name="ps_missing">The Sony app is missing</string>
     <string name="ps_missing_text">PS Remote Play is installed from the Play Store, which this stick lacks.</string>
     <string name="d_playstation">Play your PS4 or PS5 remotely</string>
+    <!-- TV gratuite et messageries -->
+    <string name="tv_free">Free TV</string>
+    <string name="tv_path">Stream  ›  Free TV</string>
+    <string name="tv_note">Official channel apps and sites. Some need a free account and a connection from France.</string>
+    <string name="d_tv_free">Live channels and catch-up, free and legal</string>
+    <string name="d_molotov">French broadcast channels in one app, free account</string>
+    <string name="d_pluto">Over 100 themed channels, no account</string>
+    <string name="d_francetv">France 2, 3, 4, 5 and franceinfo</string>
+    <string name="d_tf1">TF1, TMC, TFX, TF1 Séries Films and LCI</string>
+    <string name="d_m6">M6, W9, 6ter and Gulli</string>
+    <string name="d_arte">Live and catch-up, no ads</string>
+    <string name="d_whatsapp">Link it to your phone with a QR code</string>
+    <string name="d_snapchat">Experimental: messages only, through the website</string>
+    <string name="web_site">Website</string>
+    <string name="missing_install">Do you want to install it now?</string>
+    <string name="missing_both">Install the app, or watch on the official site in the browser.</string>
+    <string name="missing_site">The app cannot be installed on this stick. The official site works in the browser.</string>
+    <string name="missing_desktop">Install the app, or open the site. In Brave, then choose the ⋮ menu and “Desktop site”.</string>
+    <string name="web_desktop">In Brave, open the ⋮ menu, then “Desktop site”. The site may refuse this stick.</string>
 </resources>

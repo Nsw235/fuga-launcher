@@ -11,7 +11,10 @@ import java.net.URL
 
 /** Choix du lien le plus récent dans une page de téléchargement. Testable sans Android. */
 object Links {
-    private fun numbers(s: String) = Regex("\\d+").findAll(s).map { it.value.toLong() }.toList()
+    private fun numbers(s: String) = Regex("\\d+").findAll(s).map { it.value.toBigInteger() }.toList()
+
+    /** Remet à plat les liens écrits dans du HTML ou du JSON. */
+    fun plain(page: String) = page.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&")
 
     fun newest(page: String, pattern: String): String? =
         Regex(pattern).findAll(page).map { it.value }.distinct().maxWithOrNull { a, b ->
@@ -28,6 +31,7 @@ class CatalogueApp(j: JSONObject) {
     val cat: String = j.getString("cat")
     val packages = strings(j.getJSONArray("packages"))
     val certs = j.optJSONArray("certs")?.let(::strings).orEmpty()
+    val site: String? = j.optString("site").ifEmpty { null }
     private val onPlay = j.optBoolean("play", true)
     private val source: JSONObject? = j.optJSONObject("source")
     private val app = ExternalApp(name, 0, *packages.toTypedArray())
@@ -45,6 +49,13 @@ class CatalogueApp(j: JSONObject) {
         "mpg" -> R.string.d_mpg
         "osm" -> R.string.d_osm
         "playstation" -> R.string.d_playstation
+        "whatsapp" -> R.string.d_whatsapp
+        "molotov" -> R.string.d_molotov
+        "pluto" -> R.string.d_pluto
+        "francetv" -> R.string.d_francetv
+        "tf1" -> R.string.d_tf1
+        "m6" -> R.string.d_m6
+        "arte" -> R.string.d_arte
         "lichess" -> R.string.d_lichess
         else -> R.string.d_strategy
     }
@@ -83,7 +94,7 @@ class CatalogueApp(j: JSONObject) {
                     .flatMap { r -> r.getJSONArray("assets").let { a -> (0 until a.length()).map(a::getJSONObject) } }
                     .first { re.containsMatchIn(it.getString("name")) }.getString("browser_download_url")
             }
-            else -> URL(URL(s.getString("url")), Links.newest(read(s.getString("url")), want)!!).toString()
+            else -> URL(URL(s.getString("url")), Links.newest(Links.plain(read(s.getString("url"))), want)!!).toString()
         }
     }
 

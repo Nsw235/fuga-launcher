@@ -11,13 +11,7 @@
     <string name="tile_files">FILES</string>
     <string name="tile_apps">APPS</string>
     <string name="tile_settings">SETTINGS</string>
-    <string name="stremio_desc">Films, séries et TV en direct</string>
-    <string name="smarttube_desc">YouTube sans publicité</string>
-    <string name="telegram_desc">Messages sécurisés et rapides</string>
-    <string name="signal_desc">Communication chiffrée</string>
-    <string name="not_installed">Non installée</string>
     <string name="missing_title">%1$s n\'est pas installée</string>
-    <string name="missing_text">Installe l\'application sur la clé, puis réessaie.</string>
     <string name="soon_title">Bientôt</string>
     <string name="soon_text">%1$s arrive dans une prochaine version de FUGA.</string>
     <string name="open_failed">Impossible d\'ouvrir %1$s.</string>
@@ -185,4 +179,23 @@
     <string name="ps_missing">L\'appli de Sony manque</string>
     <string name="ps_missing_text">PS Remote Play s\'installe depuis le Play Store, absent de cette clé.</string>
     <string name="d_playstation">Jouer à sa PS4 ou PS5 à distance</string>
+    <!-- TV gratuite et messageries -->
+    <string name="tv_free">TV gratuite</string>
+    <string name="tv_path">Stream  ›  TV gratuite</string>
+    <string name="tv_note">Applis et sites officiels des chaînes. Certaines demandent un compte gratuit et une connexion depuis la France.</string>
+    <string name="d_tv_free">Chaînes en direct et replay, gratuit et légal</string>
+    <string name="d_molotov">Les chaînes de la TNT réunies, compte gratuit</string>
+    <string name="d_pluto">Plus de 100 chaînes à thème, sans compte</string>
+    <string name="d_francetv">France 2, 3, 4, 5 et franceinfo</string>
+    <string name="d_tf1">TF1, TMC, TFX, TF1 Séries Films et LCI</string>
+    <string name="d_m6">M6, W9, 6ter et Gulli</string>
+    <string name="d_arte">Direct et replay, sans publicité</string>
+    <string name="d_whatsapp">À relier à votre téléphone avec un QR code</string>
+    <string name="d_snapchat">Expérimental : messages seulement, par le site web</string>
+    <string name="web_site">Site web</string>
+    <string name="missing_install">Voulez-vous l\'installer maintenant ?</string>
+    <string name="missing_both">Installez l\'appli, ou regardez sur le site officiel dans le navigateur.</string>
+    <string name="missing_site">L\'appli ne peut pas être installée sur cette clé. Le site officiel marche dans le navigateur.</string>
+    <string name="missing_desktop">Installez l\'appli, ou ouvrez le site. Dans Brave, choisissez alors le menu ⋮ puis « Version pour ordinateur ».</string>
+    <string name="web_desktop">Dans Brave, ouvrez le menu ⋮ puis « Version pour ordinateur ». Le site peut refuser cette clé.</string>
 </resources>
